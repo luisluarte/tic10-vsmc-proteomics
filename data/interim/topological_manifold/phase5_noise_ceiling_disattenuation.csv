@@ -1,0 +1,6 @@
+subset,n_proteins,var_log2fc,mean_se2,noise_share_pct,split_2v3_pearson_r,split_2v3_spearman_rho,oracle_r_max
+All_2807_STRING_Proteins,2807,0.18362,0.08282,45.11,0.3669,0.2059,0.7409
+921_TIC10_Biological_Core,921,0.32611,0.08799,26.98,0.5705,0.4591,0.8545
+541_GO_Mitochondrial_Proteins,545,0.42141,0.09647,22.89,0.6163,0.5791,0.8781
+Matrix_IMM_ClpP_Accessible,321,0.49227,0.10527,21.38,0.6324,0.6449,0.8867
+886_NonMito_DoRothEA_Targets,886,0.08132,0.07678,94.42,0.0297,0.0694,0.2363

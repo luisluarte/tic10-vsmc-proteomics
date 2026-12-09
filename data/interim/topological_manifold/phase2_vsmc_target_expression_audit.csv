@@ -1,0 +1,21 @@
+gene,role,vsmc_static_tpm,vsmc_stretch_tpm,vsmc_normotensive_tpm,vsmc_hypertensive_tpm,vsmc_max12_tpm,in_vsmc_proteomics,proteomics_AveExpr,proteomics_log2FC,proteomics_FDR,vsmc_feasibility_status
+DRD2,Oncology GPCR Target,0.022,0.14,0.076,0.151,0.31,False,,,,Silenced in VSMCs (Exclude Target)
+DRD5,Oncology GPCR Target,0.0,0.0,0.0,0.0,0.0,False,,,,Silenced in VSMCs (Exclude Target)
+TNFSF10,TRAIL Death Ligand,1.96,1.918,2.002,1.877,2.721,False,,,,Expressed in VSMCs (MS-Undetected Latent Regulator)
+CLPP,Primary Mitochondrial Protease Target,37.283,36.637,36.878,38.066,39.967,True,-0.269,0.029,0.9578881940586568,Expressed & Quantified in VSMC Proteomics
+CLPX,ClpP Cochaperone (Displaced by TIC10),25.414,26.07,27.932,25.051,28.45,True,-1.672,-2.75,0.0037854882567456,Expressed & Quantified in VSMC Proteomics
+SIRT1,VSMC ClpP-SIRT1 Axis Regulator (Paredes 2024),18.24,19.131,18.263,19.531,20.465,False,,,,Expressed in VSMCs (MS-Undetected Latent Regulator)
+SIRT2,Cytosolic Sirtuin,38.758,38.691,36.567,37.584,40.548,True,-1.433,-0.032,0.9821788224861018,Expressed & Quantified in VSMC Proteomics
+SIRT3,Mitochondrial Matrix Sirtuin,9.72,10.52,10.562,11.107,11.669,True,-3.467,-0.229,0.8474986179667043,Expressed & Quantified in VSMC Proteomics
+AKT1,Canonical Dual Signaling Kinase,54.061,50.353,49.134,51.379,54.941,True,0.034,0.385,0.5396733243905746,Expressed & Quantified in VSMC Proteomics
+MAPK1,Canonical Dual Signaling Kinase (ERK2),92.14,93.37,92.778,95.291,98.258,True,2.595,0.096,0.6177934334975687,Expressed & Quantified in VSMC Proteomics
+FOXO3,Downstream Stress/Quiescence TF,34.826,36.881,33.206,32.417,39.388,False,,,,Expressed in VSMCs (MS-Undetected Latent Regulator)
+ATF4,Integrated Stress Response Master TF,539.151,551.327,552.067,509.093,568.949,False,,,,Expressed in VSMCs (MS-Undetected Latent Regulator)
+DDIT3,Integrated Stress Response TF (CHOP),97.791,150.409,132.045,115.269,152.628,False,,,,Expressed in VSMCs (MS-Undetected Latent Regulator)
+HSPA8,Abundance-Silent Chaperone Hub,685.361,620.697,687.452,612.164,701.152,True,6.77,0.013,0.9530471510154608,Expressed & Quantified in VSMC Proteomics
+HSPA9,Mitochondrial Hsp70 Chaperone,80.205,78.164,86.496,78.703,91.227,True,5.078,-0.329,0.1785763859817917,Expressed & Quantified in VSMC Proteomics
+HSP90AA1,Abundance-Silent Chaperone Hub,544.038,483.277,522.633,452.54,563.15,True,5.402,0.114,0.5919590163158992,Expressed & Quantified in VSMC Proteomics
+SDHA,Complex II Catalytic Core,2.992,3.115,2.933,3.107,3.517,True,1.602,-1.271,1.8475013297973567e-05,Expressed & Quantified in VSMC Proteomics
+SDHB,Complex II Iron-Sulfur Core,52.62,51.626,50.838,46.918,55.651,True,1.402,-1.22,0.00016621312670256263,Expressed & Quantified in VSMC Proteomics
+GFM2,Mitochondrial Translation Collapse Hub,21.015,21.173,19.851,20.293,22.805,True,-2.863,-3.752,4.35765646581486e-05,Expressed & Quantified in VSMC Proteomics
+TXN2,Top Downregulated Mitochondrial Redox Protein,125.253,123.335,119.039,114.532,131.708,True,-1.901,-4.166,3.178237892043193e-05,Expressed & Quantified in VSMC Proteomics

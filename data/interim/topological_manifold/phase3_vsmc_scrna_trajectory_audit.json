@@ -1,0 +1,64 @@
+{
+  "compartment_partition": {
+    "go_mitochondria_count": 541,
+    "go_smc_upr_autophagy_count": 203,
+    "canonical_seed_1hop_p70_count": 375,
+    "union_before_gcc": 928,
+    "core_connected_size": 921,
+    "periphery_size": 1886,
+    "global_edges_total": 109584,
+    "block_retained_edges": 70844,
+    "severed_cross_compartment_edges": 38740
+  },
+  "gse222318_vsmc_metacell_qc": {
+    "accession": "GSE222318",
+    "total_cells_in_atlas": 124901,
+    "cells_passing_rna_qc": 106464,
+    "gated_pure_aortic_vsmcs": 8626,
+    "matched_string_2807_genes": 2775,
+    "k_metacells": 100,
+    "median_cells_per_metacell": 87.0,
+    "single_cell_zero_fraction": 0.7066,
+    "metacell_zero_fraction": 0.0517,
+    "vsmc_cells_by_stage": {
+      "Acute": 477,
+      "Chronic": 2839,
+      "Normal": 864,
+      "Subacute": 4446
+    },
+    "metacells_by_stage": {
+      "Acute": 6,
+      "Chronic": 33,
+      "Normal": 10,
+      "Subacute": 51
+    }
+  },
+  "best_core_tcm_model": "TCM_Simplex_Cell2_scRNA_EBI",
+  "paired_bootstrap_core_best_tcm_vs_opt_katz": {
+    "delta_r_mean": 0.04805,
+    "delta_r_ci95_low": 0.0256,
+    "delta_r_ci95_high": 0.07049,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.05822,
+    "delta_rho_ci95_low": 0.03541,
+    "delta_rho_ci95_high": 0.08125,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "paired_bootstrap_all2807_best_tcm_vs_opt_katz": {
+    "delta_r_mean": 0.0476,
+    "delta_r_ci95_low": 0.03142,
+    "delta_r_ci95_high": 0.06332,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.0457,
+    "delta_rho_ci95_low": 0.02765,
+    "delta_rho_ci95_high": 0.0633,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "in_vivo_dissection_vs_normal_vsmc_alignment": {
+    "core_ilr_cosine_tic10_vs_aortic_dissection_vsmcs": -0.00392,
+    "sink_PB_pearson_r_tic10_vs_aortic_dissection_vsmcs": 0.0098,
+    "sink_PB_spearman_rho_tic10_vs_aortic_dissection_vsmcs": 0.0543,
+    "sink_PB_two_sided_p": 0.8923750520343134
+  },
+  "elapsed_sec": 75.03
+}

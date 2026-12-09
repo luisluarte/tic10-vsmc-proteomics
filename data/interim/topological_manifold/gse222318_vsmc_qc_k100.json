@@ -1,0 +1,23 @@
+{
+  "accession": "GSE222318",
+  "total_cells_in_atlas": 124901,
+  "cells_passing_rna_qc": 106464,
+  "gated_pure_aortic_vsmcs": 8626,
+  "matched_string_2807_genes": 2775,
+  "k_metacells": 100,
+  "median_cells_per_metacell": 87.0,
+  "single_cell_zero_fraction": 0.7066,
+  "metacell_zero_fraction": 0.0517,
+  "vsmc_cells_by_stage": {
+    "Acute": 477,
+    "Chronic": 2839,
+    "Normal": 864,
+    "Subacute": 4446
+  },
+  "metacells_by_stage": {
+    "Acute": 6,
+    "Chronic": 33,
+    "Normal": 10,
+    "Subacute": 51
+  }
+}

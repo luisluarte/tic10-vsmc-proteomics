@@ -1,0 +1,252 @@
+{
+  "pxd067842_degradome_summary": {
+    "accession": "PXD067842",
+    "human_dia_rows_parsed": 5143,
+    "dmso_replicate_cols": 11,
+    "tr57_replicate_cols": 11,
+    "matched_string_2807_before_vsmc_gate": 2289,
+    "vsmc_gated_quantified_network_proteins": 2284,
+    "significant_q05_depleted_in_network": 450,
+    "top_clpp_depleted_proteins_pxd067842": [
+      {
+        "gene": "TUFM",
+        "log2FC_TR57_DMSO": -5.0279,
+        "qval": 6.6e-12
+      },
+      {
+        "gene": "GRPEL1",
+        "log2FC_TR57_DMSO": -4.4427,
+        "qval": 1.9e-07
+      },
+      {
+        "gene": "MRPS16",
+        "log2FC_TR57_DMSO": -3.5659,
+        "qval": 4.78e-11
+      },
+      {
+        "gene": "NDUFAF3",
+        "log2FC_TR57_DMSO": -3.16,
+        "qval": 6.8e-12
+      },
+      {
+        "gene": "NDUFS4",
+        "log2FC_TR57_DMSO": -2.9279,
+        "qval": 2.68e-08
+      },
+      {
+        "gene": "NDUFA7",
+        "log2FC_TR57_DMSO": -2.8948,
+        "qval": 2.77e-12
+      },
+      {
+        "gene": "MRPS22",
+        "log2FC_TR57_DMSO": -2.8414,
+        "qval": 3.87e-10
+      },
+      {
+        "gene": "MRPS34",
+        "log2FC_TR57_DMSO": -2.8336,
+        "qval": 1.53e-10
+      },
+      {
+        "gene": "TFAM",
+        "log2FC_TR57_DMSO": -2.8333,
+        "qval": 1e-09
+      },
+      {
+        "gene": "MRPS17",
+        "log2FC_TR57_DMSO": -2.7942,
+        "qval": 9.23e-10
+      }
+    ],
+    "top_clpp_induced_proteins_pxd067842": [
+      {
+        "gene": "RND3",
+        "log2FC_TR57_DMSO": 2.9239,
+        "qval": 0.000214
+      },
+      {
+        "gene": "CTH",
+        "log2FC_TR57_DMSO": 2.1846,
+        "qval": 1e-15
+      },
+      {
+        "gene": "ATP5PF",
+        "log2FC_TR57_DMSO": 2.1572,
+        "qval": 3.12e-12
+      },
+      {
+        "gene": "NIBAN1",
+        "log2FC_TR57_DMSO": 2.0877,
+        "qval": 4.23e-08
+      },
+      {
+        "gene": "ABHD5",
+        "log2FC_TR57_DMSO": 2.0649,
+        "qval": 4.69e-07
+      },
+      {
+        "gene": "SLC7A11",
+        "log2FC_TR57_DMSO": 1.5804,
+        "qval": 7.56e-14
+      }
+    ]
+  },
+  "ebi_heterodimer_stats": {
+    "ebi_size_ge3_classes": 64,
+    "ebi_metabolic_dimers_added": 74,
+    "ebi_transient_dimers_excluded": 42,
+    "ebi_total_stoich_rows": 477
+  },
+  "bootstrap_all2807_clean_AB1_vs_rung0": {
+    "delta_r_mean": 0.01635,
+    "delta_r_ci95_low": 0.00742,
+    "delta_r_ci95_high": 0.02604,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.01573,
+    "delta_rho_ci95_low": 0.00455,
+    "delta_rho_ci95_high": 0.02617,
+    "delta_rho_p_one_sided": 0.0025
+  },
+  "bootstrap_core921_clean_AB1_vs_rung0": {
+    "delta_r_mean": 0.00822,
+    "delta_r_ci95_low": -0.00162,
+    "delta_r_ci95_high": 0.01808,
+    "delta_r_p_one_sided": 0.046,
+    "delta_rho_mean": 0.00398,
+    "delta_rho_ci95_low": -0.01041,
+    "delta_rho_ci95_high": 0.01757,
+    "delta_rho_p_one_sided": 0.287
+  },
+  "bootstrap_all2807_clean_AB1C_vs_rung0": {
+    "delta_r_mean": 0.02549,
+    "delta_r_ci95_low": 0.01519,
+    "delta_r_ci95_high": 0.03598,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.02366,
+    "delta_rho_ci95_low": 0.01148,
+    "delta_rho_ci95_high": 0.036,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_core921_clean_AB1C_vs_rung0": {
+    "delta_r_mean": 0.01921,
+    "delta_r_ci95_low": 0.00688,
+    "delta_r_ci95_high": 0.03192,
+    "delta_r_p_one_sided": 0.0025,
+    "delta_rho_mean": 0.01599,
+    "delta_rho_ci95_low": -0.00109,
+    "delta_rho_ci95_high": 0.03245,
+    "delta_rho_p_one_sided": 0.035
+  },
+  "bootstrap_mito541_clean_AB1C_vs_rung0": {
+    "delta_r_mean": 0.02067,
+    "delta_r_ci95_low": 0.00525,
+    "delta_r_ci95_high": 0.03613,
+    "delta_r_p_one_sided": 0.006,
+    "delta_rho_mean": 0.03551,
+    "delta_rho_ci95_low": 0.01454,
+    "delta_rho_ci95_high": 0.05708,
+    "delta_rho_p_one_sided": 0.0015
+  },
+  "bootstrap_all2807_clean_AB1C_vs_degradome_alone": {
+    "delta_r_mean": 0.13348,
+    "delta_r_ci95_low": 0.09406,
+    "delta_r_ci95_high": 0.17331,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.08655,
+    "delta_rho_ci95_low": 0.04615,
+    "delta_rho_ci95_high": 0.12694,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_all2807_clean_AB1C_vs_symnorm_plus_degradome": {
+    "delta_r_mean": 0.02685,
+    "delta_r_ci95_low": 0.01446,
+    "delta_r_ci95_high": 0.04017,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.03705,
+    "delta_rho_ci95_low": 0.01955,
+    "delta_rho_ci95_high": 0.0558,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_all2807_intrinsic_ABD_vs_rung0": {
+    "delta_r_mean": -0.01568,
+    "delta_r_ci95_low": -0.04091,
+    "delta_r_ci95_high": 0.01004,
+    "delta_r_p_one_sided": 0.875,
+    "delta_rho_mean": 0.01508,
+    "delta_rho_ci95_low": 0.00101,
+    "delta_rho_ci95_high": 0.02947,
+    "delta_rho_p_one_sided": 0.016
+  },
+  "bootstrap_core921_intrinsic_ABD_vs_rung0": {
+    "delta_r_mean": -0.0353,
+    "delta_r_ci95_low": -0.07166,
+    "delta_r_ci95_high": -0.00023,
+    "delta_r_p_one_sided": 0.975,
+    "delta_rho_mean": -0.01648,
+    "delta_rho_ci95_low": -0.03775,
+    "delta_rho_ci95_high": 0.00448,
+    "delta_rho_p_one_sided": 0.934
+  },
+  "bootstrap_mito541_intrinsic_ABD_vs_rung0": {
+    "delta_r_mean": -0.05777,
+    "delta_r_ci95_low": -0.10516,
+    "delta_r_ci95_high": -0.01308,
+    "delta_r_p_one_sided": 0.993,
+    "delta_rho_mean": -0.03835,
+    "delta_rho_ci95_low": -0.07472,
+    "delta_rho_ci95_high": -0.00197,
+    "delta_rho_p_one_sided": 0.9815
+  },
+  "bootstrap_all2807_full_ABDC_vs_rung0": {
+    "delta_r_mean": -0.00364,
+    "delta_r_ci95_low": -0.02704,
+    "delta_r_ci95_high": 0.02062,
+    "delta_r_p_one_sided": 0.6295,
+    "delta_rho_mean": 0.0211,
+    "delta_rho_ci95_low": 0.00576,
+    "delta_rho_ci95_high": 0.03703,
+    "delta_rho_p_one_sided": 0.0035
+  },
+  "bootstrap_core921_full_ABDC_vs_rung0": {
+    "delta_r_mean": -0.01948,
+    "delta_r_ci95_low": -0.05266,
+    "delta_r_ci95_high": 0.01346,
+    "delta_r_p_one_sided": 0.879,
+    "delta_rho_mean": -0.00831,
+    "delta_rho_ci95_low": -0.0313,
+    "delta_rho_ci95_high": 0.01448,
+    "delta_rho_p_one_sided": 0.7525
+  },
+  "bootstrap_all2807_full_ABDC_vs_degradome_alone": {
+    "delta_r_mean": 0.10435,
+    "delta_r_ci95_low": 0.06097,
+    "delta_r_ci95_high": 0.14801,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.08399,
+    "delta_rho_ci95_low": 0.04312,
+    "delta_rho_ci95_high": 0.12385,
+    "delta_rho_p_one_sided": 0.0005
+  },
+  "bootstrap_all2807_full_ABDC_vs_symnorm_plus_degradome": {
+    "delta_r_mean": -0.00229,
+    "delta_r_ci95_low": -0.02321,
+    "delta_r_ci95_high": 0.01883,
+    "delta_r_p_one_sided": 0.593,
+    "delta_rho_mean": 0.03449,
+    "delta_rho_ci95_low": 0.01328,
+    "delta_rho_ci95_high": 0.05549,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_all2807_full_ABDC_vs_opt_katz": {
+    "delta_r_mean": 0.04396,
+    "delta_r_ci95_low": 0.01826,
+    "delta_r_ci95_high": 0.06927,
+    "delta_r_p_one_sided": 0.0005,
+    "delta_rho_mean": 0.0668,
+    "delta_rho_ci95_low": 0.04039,
+    "delta_rho_ci95_high": 0.09065,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "elapsed_sec": 41.97
+}

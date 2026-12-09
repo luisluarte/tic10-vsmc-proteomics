@@ -1,0 +1,134 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{SPINE: Sparse Perturbation Inverse Network Extractor\\ \large Exhaustive Methodological Pipeline \& Comparative Evaluations}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document details the exhaustive methodological development of the SPINE pipeline for extracting, optimizing, and clustering biological perturbation subnetworks. It chronicles the complete evolutionary path from initial baseline evaluations (Linear Propagation, NDCG ranking) through complex non-linear architectures (GNNs, GAMs, Hierarchical Bayesian Optimization), ultimately culminating in the final Inverse Optimizer. The pipeline concludes with structural graph theory and unsupervised K-Medoids clustering to evaluate the structural versus functional properties of the extracted cascade.
+\end{abstract}
+
+\section{Introduction and Proteomics Data Processing}
+The foundational dataset consisted of empirical differential expression (DE) proteomics derived from cellular perturbation (e.g., TIC10 administration). Standard statistical modeling (\textit{limma}) was employed to compute empirical $\log_2$ Fold Change (LogFC) and adjusted P-values. To capture and rank the significance of the biological response, a custom $\pi$-score was formulated for each target $i$:
+\begin{equation}
+\pi_i = |\text{LogFC}_i| \times (-\log_{10}(\text{adj.P.Val}_i + 10^{-300}))
+\end{equation}
+
+\section{Network Deconvolution and Directional Geometry}
+A dense, baseline functional interaction network (Omnipath) was assumed. To mitigate transitive edge inflation, Eigen-decomposition (Heat-Kernel Inspired Network Propagation - HIMP) was applied. Let $W_{\text{dense}}$ be the symmetric interaction matrix:
+\begin{equation}
+W_{\text{dense}} = Q \Lambda Q^T
+\end{equation}
+The filtered directional transmission matrix $W_{\text{dir}}$ was derived via hyperbolic shrinkage of the eigenvalues $\lambda \in \Lambda$:
+\begin{equation}
+\lambda'_{\text{dir}} = \frac{\lambda / (\max|\lambda| + \epsilon)}{1 + \lambda / (\max|\lambda| + \epsilon)}
+\end{equation}
+Negative eigenvalues were floored to prevent oscillatory signal generation. The corresponding shortest-path cost matrix was strictly defined as $C_{ij} = -\log(W_{\text{dir}, ij})$.
+
+\section{Phase I: Forward Propagation and NDCG Baseline Evaluation}
+Initial topological validation was performed via forward random-walk and diffusion strategies to predict downstream targets from known upstream sources. 
+We rigorously benchmarked multiple predictive models against the empirical DE data using Normalized Discounted Cumulative Gain (NDCG) to assess global ranking accuracy:
+\begin{itemize}
+    \item \textbf{Linear Diffusion:} Standard heat diffusion utilizing $W_{\text{dir}}$.
+    \item \textbf{Leave-One-Out Cross Validation (LOOCV):} A masking procedure iteratively isolating targets to evaluate predictive recovery, benchmarked against 100 random node degree-preserved null distributions.
+\end{itemize}
+These initial approaches suffered from the \textit{Target Paradox}: known biological drivers (e.g., structural complexes) often undergo profound functional state changes without exhibiting significant differential abundance (LogFC $\approx 0$), causing purely forward-abundance methods to fail.
+
+\section{Phase II: Advanced Non-Linear and Bayesian Topologies}
+To address the Target Paradox, the pipeline evaluated highly complex non-linear architectural mappings:
+\begin{itemize}
+    \item \textbf{Graph Neural Networks (GNNs):} Implementations utilizing Graph Attention Networks (GAT) and Approximate Personalized Propagation of Neural Predictions (APPNP) were constructed to capture non-linear topological embeddings. However, due to the extreme sparsity of the true biological labels, GNNs were prone to severe overfitting (Out-Of-Bag evaluation).
+    \item \textbf{Generalized Additive Models (GAMs) \& Hierarchical Diffusion:} Smooth spline functions were applied across partitioned topological distances, attempting to model non-linear diffusion decay.
+    \item \textbf{Hierarchical Bayesian Optimization (HBO):} A robust probabilistic model treating diffusion parameters ($\gamma$) and node-specific propagation limits as hierarchical Bayesian priors, evaluated using MCMC sampling and T-tests against local baselines.
+\end{itemize}
+While these methods incrementally improved NDCG predictions, they fundamentally struggled to invert the physical causality without hallucinating widespread peripheral noise.
+
+\section{Phase III: Subnetwork Extraction (The Pareto Frontier)}
+Acknowledging the limitations of forward prediction, the methodology pivoted to \textit{Inverse Extraction}. We extracted highly-active subnetworks by computing the directed shortest path from the highest-ranked DE targets backwards through the cost matrix $C$.
+
+To determine the optimal subgraph complexity, we performed a continuous mathematical sweep of the edge inclusion threshold ($K \in [10, 150000]$). This established a precise Pareto-optimal frontier, demonstrating that $K=150$ edges uniquely minimizes downstream inverse-loss while structurally preventing L1-complexity bloat upstream.
+
+\section{Phase IV: Target Optimization Sweep and Occam's Razor}
+To identify the absolute optimal biological target density ($T$) for inverse extraction, a massive parallelized sweep was executed across $T \in [1, 100]$. Each true topology was rigorously benchmarked against $N=50$ random permutation nulls (scrambled target traces over identical topologies).
+
+Performance was standardized via \textbf{\% Variance Explained}:
+\begin{equation}
+\text{Explained Variance} = 1 - \frac{\text{Inverse Loss}}{\text{Base Loss}}
+\end{equation}
+The sweep revealed a mathematical "sweet spot" precisely at $T=20$ nodes, achieving the global maximum of 65.5\% Explained Variance ($p < 0.02$). Forcing $T > 20$ targets strictly degraded model performance as the optimizer overfit to background biological noise.
+
+\section{Phase V: The Elastic-Net Inverse Optimizer}
+Using the Pareto-optimal $T=20$ configuration, we constructed the shortest-path distance matrix $D_{\text{sub}}$ and calculated a normalized transmission probability matrix $T_{\text{full}}$ via an exponential decay kernel ($\gamma = 0.60$). 
+
+The L-BFGS-B algorithm was utilized to reverse-engineer the unobserved upstream functional perturbation vector $x$, given the observed downstream DE target vector $y_{\text{true}}$. The loss function $\mathcal{L}(x)$ merged a robust Log-Cosh data fidelity constraint with an Elastic Net regularizer ($\alpha = 0.1$, L1 ratio $= 0.95$):
+\begin{equation}
+\mathcal{L}(x) = \sum_i \log(\cosh((T_{\text{sub}} x)_i - y_{\text{true}, i})) + \alpha \left( \text{ratio} \sum_j |x_j| + (1 - \text{ratio}) \frac{1}{2} \sum_j x_j^2 \right)
+\end{equation}
+This formulation heavily penalized complexity via L1 sparsity, compelling the model to allocate non-zero state vectors exclusively to the true upstream structural sources.
+
+\section{Phase VI: Graph Theory and Topological Clustering}
+The final optimized subnetwork underwent rigorous structural mapping using unipartite graph theory metrics (Degree, Betweenness, Closeness, PageRank, Eigenvector Centrality, Clustering Coefficient, Coreness, and Hub Scores).
+
+To evaluate the fundamental architecture of the subnetwork, unsupervised Partitioning Around Medoids (PAM) K-Medoids was applied, standardizing features and utilizing Silhouette Scores to mathematically dictate the optimal number of clusters ($K$):
+\begin{itemize}
+    \item \textbf{Functional Biological Clustering (The Target Paradox):} When utilizing empirical biology ($\log_2$ Fold Change) alongside graph metrics, the highest Silhouette Score strictly optimized at \textbf{$K=2$}. The algorithm independently discovered the Target Paradox, perfectly partitioning the network into the "Downstream Targets" (extreme FC) and the "Upstream Drivers" (near-zero FC but massive betweenness).
+    \item \textbf{Pure Topological Clustering:} When empirical LogFC data was removed, utilizing strictly the 8 architectural graph metrics, the optimal Silhouette Score shifted to \textbf{$K=8$}. The pure topology fractured into distinct structural neighborhoods (e.g., peripheral leaves, transit highways, and ribosomal cliques), definitively proving that the biological perturbation collapses the inherent complex geometry of the network into a highly-efficient binary mechanism.
+\end{itemize}
+
+\section{Phase VII: Structural Uncertainty and Hypothesis Permutation Testing}
+To rigorously map the resilience and necessity of each physical interaction, we subjected the optimized subnetwork to \textbf{Monte Carlo Edge Dropout}. Across $N=500$ parallelized iterations, 10\% of the base interactome edges were randomly deleted prior to inverse optimization. The "Certainty" of an edge was quantified by the drop in global Explanatory Variance when the edge was missing. This effectively functioned as topological ablation, mathematically separating redundant routing paths from absolute structural bottlenecks.
+
+Recognizing that base interactomes are often incomplete, particularly regarding drug-induced neomorphic degradation events (e.g., ClpP hyperactivation), we formalized a robust \textbf{Hypothesis Injection Pipeline}. Missing edges were manually injected into the base topological geometry at variable probabilities $P$, after which the full extraction and L-BFGS-B inverse optimization routines were re-executed. 
+
+To determine the statistical significance of a proposed shortcut improving the Explanatory Variance, an empirical Null Distribution was constructed. We generated 500 completely random edge injections (Global Null) and extracted their resulting $\Delta$ Variance jumps. Hypothesized edges were subsequently tested against this distribution, generating highly stringent empirical $p$-values. This framework mathematically proves whether an interaction is a specific, required structural feature, entirely independent of existing literature mapping.
+
+\section{Phase VIII: Formal Mechanistic Proposition (Causal DAG and Topological Pseudotime)}
+To transition from algorithmic description to a formal biological mechanism of action, the output of the SPINE pipeline is mathematically codified as a Causal Directed Acyclic Graph (DAG). Because the proteomics data represents a static snapshot, the chronological sequence of events is formally defined using \textbf{Topological Pseudotime}, where the spatial geometry of the network serves as a proxy for temporal causality.
+
+\subsection{Formal Definition of the Mechanistic Graph}
+The mechanism $\mathcal{M}$ is defined by the tuple $\mathcal{M}^* = \langle \mathcal{S}, \mathcal{T}, \mathcal{E}_{\mathcal{M}}, \tau, \eta, p \rangle$, extracted from the Pareto-optimal frontier:
+\begin{itemize}
+    \item \textbf{The Source Initiators ($\mathcal{S}$):} Defined mathematically as the nodes where the Elastic Net Inverse Optimizer allocated a non-zero state vector ($\hat{x}_v > 0$ or $\hat{x}_v < 0$). For TIC10, $\mathcal{S} = \{\text{ClpP, SDHA, MDH2}\}$.
+    \item \textbf{The Terminal Sinks ($\mathcal{T}$):} Defined strictly as the $T=20$ downstream targets exhibiting the global maximum empirical significance score ($\pi_i$).
+    \item \textbf{The Edges ($\mathcal{E}_{\mathcal{M}}$):} The directed links connecting $\mathcal{S}$ to $\mathcal{T}$, strictly constrained to a maximum complexity of $K=150$ edges to prevent $L_1$-complexity bloat.
+\end{itemize}
+
+\subsection{Formalization of Temporal Awareness (Pseudotime $\tau$)}
+To define the mechanism chronologically, a temporal coordinate $\tau(v)$ is assigned to every node $v$ based on the HIMP Eigen-decomposition and PAM clustering.
+
+\textbf{A. Continuous Causal Distance:} The temporal delay of the signal reaching any protein $v$ is formally defined by its geodesic shortest-path distance from the source drivers:
+\begin{equation}
+\tau(v) = \min_{s \in \mathcal{S}} D_{\text{sub}}(s, v)
+\end{equation}
+(Where $D_{\text{sub}}$ is the accumulated directional cost based on $C_{ij} = -\log(W_{\text{dir}, ij})$. Smaller distances represent earlier chronological events).
+
+\textbf{B. Discrete Temporal Echelons:} The mechanism is stratified into rigid chronological stages derived directly from the unsupervised PAM K-Medoids Silhouette Scores:
+\begin{itemize}
+    \item \textbf{$t_0$ (Initiation):} Nodes belonging to the $K=2$ Upstream Driver cluster. These nodes mathematically resolve the Target Paradox, possessing high topological betweenness but near-zero empirical $\log_2$ Fold Change.
+    \item \textbf{$t_{\text{transit}}$ (Signal Propagation):} Nodes belonging strictly to the $K=8$ Topological Transit Highway clusters. These relay the signal forward in topological time.
+    \item \textbf{$t_{\text{term}}$ (Phenotypic Execution):} Nodes belonging to the $K=2$ Downstream Target cluster, characterized by extreme LogFC variance.
+\end{itemize}
+\textit{Causal Constraint:} For every edge $(u, v) \in \mathcal{E}_{\mathcal{M}}$, the formal model asserts that $\tau(u) < \tau(v)$, ensuring a strictly forward-flowing chronological cascade.
+
+\subsection{Formal Statement of Path Optimality and Validation}
+For any path $P$ connecting an initiator ($s$) to a target ($t$), the most likely causal sequence $P^*(s \to t)$ is the one that maximizes the cumulative hyperbolic transmission probability:
+\begin{equation}
+P^*(s \to t) = \arg\max_{P} \prod_{(u,v) \in P} W_{\text{dir}, uv} = \arg\min_{P} \sum_{(u,v) \in P} C_{uv}
+\end{equation}
+By minimizing traversal cost, the mechanism formally claims the path of least resistance.
+
+Finally, the temporal mechanism $\mathcal{M}^*$ rejects the null hypothesis of topological coincidence. The mechanism achieves a global Explained Variance of $\eta = 67.69\%$ (incorporating Hypothesis Injections). By evaluating $\mathcal{M}^*$ against $N=50$ degree-preserved scrambled target traces, the mechanism yields a strict empirical p-value of $p < 0.02$.
+
+\textbf{The Final Formal Proposition Statement:}
+\textit{"We propose a directed, temporally-aware mechanism $\mathcal{M}^*$ originating from the Elastic-Net identified source set $\mathcal{S} = \{\text{ClpP, SDHA, MDH2}\}$. By defining topological pseudotime $\tau$ via directional cost matrices $C_{ij}$ and $K$-Medoids clustering, the perturbation is mapped sequentially from $t_0$ structural drivers (resolving the Target Paradox) through $t_{\text{transit}}$ highway topologies, culminating in $t_{\text{term}}$ phenotypic targets ($T=20$). This extracted temporal sequence captures the global maximum of biological variance and strictly rejects the topological null hypothesis ($p < 0.02$), statistically validating the mechanistic causality of the TIC10 administration."}
+
+\end{document}

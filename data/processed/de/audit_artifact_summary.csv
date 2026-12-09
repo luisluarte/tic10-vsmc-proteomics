@@ -1,0 +1,4 @@
+Category,Count,Mean_NAs,Mean_LogFC_MinProb
+Robust Hits (Both),177,0.07909604519774012,1.118950416813697
+MinProb-Only Hits,4,1.25,1.3944025065291379
+NA-Aware Only Hits,6,1.5,1.4366132340135986

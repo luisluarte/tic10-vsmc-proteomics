@@ -1,0 +1,32 @@
+{
+  "gflownet": {
+    "n_train_steps": 160,
+    "tb_loss_first_20_mean": 8309.019067382813,
+    "tb_loss_last_20_mean": 1720.8794830322265,
+    "learned_log_Z": 1.9910954236984253,
+    "n_sampled_charts": 360,
+    "mean_chart_size": 19.977777777777778,
+    "mean_reward": 2.0600519479411177,
+    "mean_q_mod": 0.061435354145747925,
+    "mean_b_bridge": 0.6504393779658764,
+    "node_coverage_count": 2362,
+    "node_coverage_pct": 84.14677591734949,
+    "elapsed_sec": 17.22
+  },
+  "pillar3_silent_target_and_rewiring_audit": {
+    "n_silent_causal_drivers_tested": 30,
+    "n_silent_background_proteins": 2275,
+    "silent_driver_auroc_abs_log2FC": 0.4645,
+    "silent_driver_auroc_linear_diffusion": 0.5958,
+    "silent_driver_auroc_tcm_diff_stiffness_harmonic": 0.745,
+    "silent_driver_auroc_tcm_jeffreys_kl_harmonic": 0.5929,
+    "silent_driver_auroc_tcm_diff_stiffness_verbatim_eq11": 0.5903,
+    "silent_driver_auroc_tcm_elastic_strain": 0.6034,
+    "autograd_962_edges_matched": 962,
+    "autograd_rewired_edges_count": 245,
+    "edge_rewiring_auroc_linear_diff_gradient": 0.6454,
+    "edge_rewiring_auroc_tcm_delta_precision_harmonic": 0.5107,
+    "edge_rewiring_auroc_tcm_delta_precision_eq11": 0.4113,
+    "total_benchmark_elapsed_sec": 106.09
+  }
+}

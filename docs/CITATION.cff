@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it using the metadata below."
+title: "Proteomics S.P.I.N.E. & HIMP Pipeline: Causal Inverse Network Inference for TIC10 (ONC201)"
+type: software
+authors:
+  - name: "Proteomics S.P.I.N.E. Research Team"
+abstract: >-
+  Open-science codebase, quantitative proteomics datasets, statistical audits,
+  and mathematical pipelines for TIC10 (ONC201) differential expression analysis,
+  Leading-Edge Stability Index (S_lesi) pathway profiling, Systemic Protein
+  Interaction Network Evaluator (S.P.I.N.E.) Taylor deformation flux and autograd
+  rewiring, and Hierarchical Iterative Message-Passing (HIMP) Pareto-optimal
+  Elastic-Net inverse causal network extraction.
+keywords:
+  - proteomics
+  - TIC10
+  - ONC201
+  - CLPP
+  - causal network inference
+  - inverse optimization
+  - protein-protein interaction networks
+  - differential expression
+  - open science

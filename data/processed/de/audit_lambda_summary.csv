@@ -1,0 +1,5 @@
+pipeline,total_proteins,raw_p_lt_05,fdr_lt_05,lambda_inflation
+KNN Imputation,5252,671,185,1.5753339474526613
+MinProb (Current),5252,653,181,1.573543659022506
+NA-Aware (No Imp),5252,670,183,1.5785563633371757
+QRILC Imputation,5252,634,167,1.5975290402799458

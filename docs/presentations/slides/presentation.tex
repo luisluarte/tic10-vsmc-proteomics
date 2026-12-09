@@ -1,0 +1,233 @@
+\documentclass{beamer}
+
+% Minimalistic settings
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{pgfpages}
+\pgfpagesuselayout{resize to}[physical paper width=907.09pt, physical paper height=680.32pt]
+
+\begin{document}
+
+\begin{frame}{Part 1: Empirical Differential Expression}
+    \begin{itemize}
+        \item \textbf{Intuition:} Before reverse-engineering the causal perturbation architecture, we must define the static downstream response.
+        \item \textbf{Goal:} Quantify the exact magnitude of protein dysregulation following TIC10 administration.
+        \item \textbf{Outcome:} Establishing the "parts list" of cellular effectors that the upstream drivers ultimately manipulate.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Methodology: Proteomic Data Processing}
+    Exact methodology extracted from our analytical pipeline (\texttt{scripts/DE\_analysis.R}):
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item \textbf{Filtering:} Stringent missingness threshold. Retained only proteins detected in $\ge 4$ replicates per condition.
+        \item \textbf{Transformation:} Log2 intensity transformation followed by Median-Centering.
+        \item \textbf{Imputation:} Missing Not At Random (MNAR) imputation via Minimum Probability (MinProb) to model Left-Censored limits of detection.
+        \item \textbf{Modeling:} Fitted using \texttt{limma} (linear models), applying Empirical Bayes (\texttt{eBayes}) shrinkage to moderate standard errors.
+        \item \textbf{Significance:} P-values strictly adjusted via Benjamini-Hochberg (FDR).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Results: TIC10 Dysregulation Signature}
+    \begin{center}
+        \includegraphics[height=0.8\textheight]{../figures/volcano_plot_DE.pdf}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item \textbf{Summary:} The Differential Expression analysis successfully isolates the heavily dysregulated downstream effectors.
+        \item \textbf{The Problem:} However, this parts list entirely lacks causal structural context.
+        \item \textbf{The Target Paradox:} True biological drivers (e.g., core structural complexes) often undergo profound functional state changes (like hyperactivation) \textit{without} changing their physical protein abundance ($\log_2\text{FC} \approx 0$).
+        \item \textbf{Transition:} Standard DE cannot detect these invisible drivers. This necessitates Phase 2: mapping these empirical targets backward onto a physical network topology.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Part 2: Pathway Enrichment}
+    \begin{itemize}
+        \item \textbf{Intuition:} Proteins do not act in isolation; they coordinate within highly structured functional modules.
+        \item \textbf{Goal:} Contextualize the individual protein changes into higher-order biological pathways to understand the broader systemic response.
+        \item \textbf{Outcome:} A comprehensive map of the biological processes successfully modulated by the TIC10 perturbation.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Methodology: Functional Module Extraction}
+    Exact methodology extracted from our analytical pipeline (\texttt{scripts/pathway\_enrichment.R}):
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item \textbf{Over-Representation Analysis (ORA):} Evaluated strictly on significantly dysregulated proteins to find categorical enrichment.
+        \item \textbf{Gene Set Enrichment (GSEA):} Assessed across the entire continuous spectrum of ranked proteins.
+        \item \textbf{Robustness ($S_{lesi}$):} Computed a Leading-Edge Stability Index using 1,000 bootstrap iterations with empirical noise injection to categorize proteins as core drivers or context-dependent.
+        \item \textbf{Interactivity:} Built a dedicated \textbf{Shiny App} to interactively explore the stability index and pathway dynamics.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Results: Pathway Enrichment Profiles}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \textbf{ORA (Significant Set)} \\
+            \vspace{0.2cm}
+            \includegraphics[width=\textwidth]{../figures/ORA_GO.pdf}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \textbf{GSEA (Continuous Spectrum)} \\
+            \vspace{0.2cm}
+            \includegraphics[width=\textwidth]{../figures/GSEA_GO.pdf}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item \textbf{Summary:} Pathway enrichment effectively categorizes the downstream effects into biological functions (e.g., mitochondrial translation, electron transport).
+        \item \textbf{The Problem:} Despite gaining functional context, we are still only observing the \textit{endpoints} of the biological cascade. 
+        \item \textbf{The Target Paradox:} As established, forward-prediction models fail because true mechanistic drivers undergo state changes without detectable abundance changes ($\log_2\text{FC} \approx 0$).
+        \item \textbf{Transition:} Phase 3 involves tracing these functional responses \textit{backward} through the physical interactome to reverse-engineer the true causal perturbation.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Part 3.1: Network Deconvolution (Linear Diffusion)}
+    \begin{itemize}
+        \item \textbf{Intuition:} To reverse-engineer the unobserved upstream perturbation, we must mathematically trace the downstream differential expression signals backward through the biological interactome.
+        \item \textbf{Goal:} Establish a foundational baseline using standard linear network propagation (analogous to Google's PageRank) before attempting complex non-linear edge rewiring.
+        \item \textbf{Outcome:} A Leave-One-Out Cross-Validation (LOOCV) benchmark that quantifies how well the static physical network predicts our experimental data.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Mechanism: Linear Network Propagation}
+    How does a biological signal diffuse through the network?
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item \textbf{The Analogy:} Imagine heat injected into a metal grid; the temperature spreads across the conductive wires until it reaches equilibrium.
+        \item \textbf{The Equation:} We model this via Jacobi power-iteration:
+        \begin{equation*}
+            y^{(t)} = y^{(0)} + \alpha M y^{(t-1)}
+        \end{equation*}
+        \item $y^{(0)}$: The base empirical protein states (from Phase 1).
+        \item $M$: The column-stochastic transition matrix (biological wires).
+        \item $\alpha$: The dampening factor (the "friction" of the biological signal).
+        \item \textbf{Steady-State:} As $t \to \infty$, the network reaches an equilibrium $(I - \alpha M)^{-1} y^{(0)}$ that captures both local and global multi-hop topologies.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Methodology: Power-Iteration LOOCV}
+    Exact methodology extracted from our analytical pipeline (\texttt{scripts/scratch/plot\_loocv\_alpha\_only.R}):
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item \textbf{Matrix Formulation:} Formulated an adjacency matrix $W$ strictly weighted by the Omnipath physical interaction priors ($p_{ij}$), normalized into a column-stochastic transition matrix $M$.
+        \item \textbf{Propagation:} Applied Power Iteration ($y^{(t)} = y^{(0)} + \alpha M y^{(t-1)}$) to reach steady-state diffusion.
+        \item \textbf{Evaluation:} Employed Leave-One-Out Cross-Validation (LOOCV), where a target protein's true $\log_2\text{FC}$ is masked ($y_{target} = 0$) and subsequently predicted by its neighbors.
+        \item \textbf{Optimization:} The dampening parameter $\alpha$ was optimized via 1D line-search to strictly maximize the Pearson correlation ($r$) between observed and predicted values.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Results: Baseline S.P.I.N.E. Predictions}
+    \begin{center}
+        \includegraphics[height=0.8\textheight]{../figures/loocv_alpha_only.pdf}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item \textbf{Summary:} The linear diffusion model achieves a mathematically significant baseline correlation, proving that the underlying topological priors contain actionable mechanistic signal.
+        \item \textbf{The Problem:} The model is entirely rigid. It forces diffusion across all known physical edges indiscriminately, completely ignoring the fact that biological perturbations drastically re-route signaling traffic.
+        \item \textbf{Transition:} Phase 3.2 must solve this rigidity by introducing dynamic edge-weight optimization (HIMP) to selectively prune and amplify specific transmission corridors.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Part 3.2: Network Deconvolution (Dynamic Rewiring)}
+    \begin{itemize}
+        \item \textbf{Intuition:} The static physical interactome represents all \textit{possible} biological connections, but a specific drug perturbation (e.g., TIC10) intensely routes signal through a very sparse, unobserved subset of these corridors.
+        \item \textbf{Goal:} Dynamically optimize the edge transmission weights ($\theta_{ij}$) to reverse-engineer this specific signaling cascade.
+        \item \textbf{Outcome:} The Hierarchical Iterative Message-Passing (HIMP) algorithm, mapping the true functional state of the network.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Methodology: HIMP Optimization Architecture}
+    Extracted from \texttt{scripts/scratch/HIMP\_pipeline.R}:
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item \textbf{Micro-Scale (Level I):} Deploys gradient descent (L-BFGS-B) on $\theta$ to strictly minimize the local Power Iteration LOOCV diffusion error.
+        \item \textbf{Macro-Scale (Level P):} Deploys a Covariance Matrix Adaptation Evolution Strategy (sep-CMA-ES) to explicitly maximize the GSEA pathway enrichment running-sum.
+        \item \textbf{Integration:} The final functional transmission network is a dampened composite of both structural scales:
+        \begin{equation*}
+            \theta_{opt} = (1-\gamma) \theta_{micro} + \gamma \theta_{macro}
+        \end{equation*}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Results: Context-Specific Topological Rewiring}
+    \begin{center}
+        \includegraphics[height=0.8\textheight]{../figures/himp_rewiring.pdf}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Results: Predictive Performance Ceiling}
+    \begin{center}
+        \includegraphics[height=0.8\textheight]{../figures/himp_loocv.pdf}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item \textbf{Summary:} While overall predictive correlation ($r \approx 0.50$) hits a biological ceiling, HIMP successfully extracts the hidden mechanistic shift.
+        \item \textbf{Biological Insight:} The database interactome represents what \textit{can} happen physically. By selectively pruning heavily connected but contextually inactive edges (e.g., CLPP dropping to 1\% probability), HIMP maps what is \textit{actually} happening functionally.
+        \item \textbf{The Problem:} We have reverse-engineered the precise network transmission corridors, but we have not isolated the specific upstream origins driving the flow.
+        \item \textbf{Transition:} Phase 4 (Pareto-Optimal Inverse Routing) will invert this optimized network to extract the maximally sparse set of master regulators.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Part 4: Inverse Optimization}
+    \begin{itemize}
+        \item \textbf{Intuition:} Having derived the correct, context-specific biological map (HIMP), we can now trace the downstream protein dysregulation backward to its origin.
+        \item \textbf{Goal:} Solve the inverse signal propagation problem to find the maximally sparse set of unobserved upstream drivers.
+        \item \textbf{Challenge:} How many downstream effectors should we include to prevent overfitting the inverse model?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Pareto-Optimal Target Sizing}
+    \begin{center}
+        \includegraphics[height=0.8\textheight]{../figures/scratch/target_sweep_optimality.png}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Mechanism: Inverse Elastic-Net Optimization}
+    \begin{itemize}
+        \item \textbf{Formulation:} We solve for the upstream perturbation vector $x$ that minimizes the error against the true downstream states ($y_{obs}$):
+        \begin{equation*}
+            \min_{x} \left( \frac{1}{2} \| y_{obs} - M_{opt} x \|_2^2 + \alpha \left( \rho \|x\|_1 + \frac{1-\rho}{2} \|x\|_2^2 \right) \right)
+        \end{equation*}
+        \item \textbf{L1 Penalty ($\|x\|_1$):} Forces absolute sparsity, dropping irrelevant upstream regulators to strictly zero.
+        \item \textbf{L2 Penalty ($\|x\|_2^2$):} Stabilizes the selection for correlated regulatory complexes.
+        \item \textbf{Implementation:} Optimized using L-BFGS-B bounded gradient descent over the $T=10$ optimal downstream targets.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Results: TIC10 Master Regulators}
+    \begin{center}
+        \includegraphics[height=0.8\textheight]{../figures/inverse_targets.pdf}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Results: The Reconstructed Causal Network}
+    \begin{center}
+        \includegraphics[height=0.8\textheight]{../figures/scratch/tic10_t20_ggraph_logfc.pdf}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Project Conclusion}
+    \begin{itemize}
+        \item \textbf{Phase 1:} Quantified empirical downstream dysregulation (Volcano).
+        \item \textbf{Phase 2:} Categorized responses into functional biological domains (GSEA/ORA).
+        \item \textbf{Phase 3:} Reverse-engineered the context-specific signaling topology, pruning structurally active but functionally dormant edges (HIMP).
+        \item \textbf{Phase 4:} Inverted the flow to identify the ultimate causal origins, revealing TIC10 as a massive upstream suppressor of NPM1, GART, and SDHA.
+    \end{itemize}
+\end{frame}
+
+\end{document}

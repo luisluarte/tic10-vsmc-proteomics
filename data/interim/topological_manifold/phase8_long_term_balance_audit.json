@@ -1,0 +1,47 @@
+{
+  "runtime_seconds": 43.73,
+  "invariance_and_convergence_gates": {
+    "max_simplex_closure_err_chronic": 2.7711166694643907e-13,
+    "max_simplex_closure_err_washout": 1.2434497875801753e-13,
+    "monotone_lyapunov_chronic": true,
+    "monotone_lyapunov_washout": true,
+    "ode_vs_fixed_point_max_diff": 4.004781271049751e-07,
+    "fixed_point_iters": 37,
+    "schur_limit_pearson_r": 0.999733
+  },
+  "regime1_chronic_sustained_tic10": {
+    "c_tim23_acute": 0.2982,
+    "c_tim23_chronic": 0.3544,
+    "c_mitoribo_acute": 0.4729,
+    "c_mitoribo_chronic": 0.4008,
+    "mito_complex_median_fracture_F_acute": 2.2279,
+    "mito_complex_median_fracture_F_chronic": 0.0144,
+    "mito_interior_ppm_baseline": 68088.23,
+    "mito_interior_ppm_acute": 51926.48,
+    "mito_interior_ppm_chronic": 39032.57,
+    "cytosolic_isr_ppm_baseline": 25700.43,
+    "cytosolic_isr_ppm_acute": 25656.76,
+    "cytosolic_isr_ppm_chronic": 30609.69
+  },
+  "out_of_sample_pxd067842_validation": {
+    "n_mito_ebi_subunits_quantified": 134,
+    "acute_vs_pxd48h_pearson_r": 0.5244,
+    "acute_vs_pxd48h_spearman_rho": 0.5271,
+    "chronic_vs_pxd48h_pearson_r": 0.4872,
+    "chronic_vs_pxd48h_spearman_rho": 0.3802,
+    "n_strict_acute_orphans": 39,
+    "n_orphans_shrunk_in_pxd48h": 25,
+    "orphan_catchup_binom_p": 0.05406451070302866,
+    "orphan_catchup_wilcoxon_p": 0.007142584781831829,
+    "catchup_delta_pearson_r": 0.4756,
+    "catchup_delta_pearson_p": 6.358816717005438e-09,
+    "catchup_delta_spearman_rho": 0.4699,
+    "catchup_delta_spearman_p": 1.0163886999467186e-08
+  },
+  "regime2_post_washout_hysteresis": {
+    "mtdna_median_hysteresis_lag_ratio": 1.2721,
+    "nuc_matrix_median_hysteresis_lag_ratio": 1.2682,
+    "tim23_median_hysteresis_lag_ratio": 1.0036,
+    "cytosol_median_hysteresis_lag_ratio": 1.0548
+  }
+}

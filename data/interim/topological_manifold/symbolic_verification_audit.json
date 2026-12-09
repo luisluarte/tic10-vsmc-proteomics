@@ -1,0 +1,62 @@
+{
+  "proposition_1_ilr_isometry": {
+    "k": 4,
+    "pairwise_dim": 6,
+    "pairwise_jacobian_rank": 3,
+    "pairwise_structural_nullity": 3,
+    "ilr_orthonormal_rows_verified": true,
+    "ilr_zero_sum_kernel_verified": true,
+    "clr_projector_identity_verified": true
+  },
+  "proposition_2_triad_and_eq11_duality": {
+    "cut_analysis": {
+      "A_vs_BC": {
+        "cut": "11/5",
+        "cheeger_conductance": 1.0,
+        "shi_malik_ncut_exact": "72/61",
+        "shi_malik_ncut_float": 1.180327868852459
+      },
+      "B_vs_AC": {
+        "cut": "31/5",
+        "cheeger_conductance": 1.0,
+        "shi_malik_ncut_exact": "72/41",
+        "shi_malik_ncut_float": 1.7560975609756098
+      },
+      "C_vs_AB": {
+        "cut": "6",
+        "cheeger_conductance": 1.0,
+        "shi_malik_ncut_exact": "12/7",
+        "shi_malik_ncut_float": 1.7142857142857142
+      }
+    },
+    "L_bal_11": 3.3,
+    "L_bal_12": -0.17320508075688773,
+    "L_bal_22": 11.1,
+    "L_bal_det": 36.6,
+    "L_bal_trace": 14.4,
+    "verbatim_eq11_Theta22_minus_Theta11_exact": "-39*gamma1/(183*gamma1**2 + 72*gamma1*sigma2 + 5*sigma2**2)",
+    "verbatim_eq11_inverts_physical_stiffness": true,
+    "harmonic_prior_Theta22_minus_Theta11_exact": "39*gamma1/(5*gamma1**2 + 72*gamma1*sigma2 + 183*sigma2**2)",
+    "harmonic_prior_restores_physical_stiffness": true,
+    "prior_limit_core_to_accessory_stiffness_ratio_verbatim": 0.2972972972972973,
+    "prior_limit_core_to_accessory_stiffness_ratio_harmonic": 3.3636363636363638
+  },
+  "proposition_3_jacobian_and_basis_invariance": {
+    "exact_chart_transition_verified": true,
+    "jacobian_row_orthonormality_verified": true,
+    "global_ilr_basis_invariance_verified": true,
+    "sparse_clr_scatter_equivalence_verified": true
+  },
+  "theorem_1_leakage_free_conditioning": {
+    "masked_row_col_identically_zero": true,
+    "complement_block_is_exact_sub_clr": true,
+    "dy_hat_i_dy_i_equals_zero": true,
+    "fast_closed_form_clr_identity_verified": true
+  },
+  "theorem_2_schur_projection_and_target_paradox": {
+    "schur_complement_duality_verified": true,
+    "variance_reduction_trace_exact": "(a1**2 + a2**2)/(a1*a2*(a1 + a2))",
+    "projected_nullspace_precision_exact": "Matrix([[a1/2 + a2/2, 0], [0, a3]])",
+    "homogeneous_zero_boundary_implies_zero_mean_prediction": true
+  }
+}

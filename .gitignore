@@ -1,0 +1,18 @@
+# Python environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# LaTeX intermediate build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# OS / editor / R session artifacts
+.DS_Store
+.Rhistory
+.RData

@@ -1,0 +1,65 @@
+complex_ids,complex_name,compartment,n_subunits,acute_mean_log2fc,acute_sd_internal,chronic_mean_log2fc,chronic_sd_internal,chronic_shift_delta,acute_fracture_F,chronic_fracture_F,washout_t50_linear,washout_t50_gated,hysteresis_lag_ratio
+CPX-1163|CPX-1168|CPX-1169|CPX-1170|CPX-1171|CPX-1172|CPX-1173|CPX-1174|CPX-1175|CPX-1176,"WASH complex, variant WASHC1/WASHC2C",Cytosolic_Nuclear,3,0.1656,0.4791,0.2283,0.0446,0.0627,4.419,0.038,0.1313,0.666,4.5536
+CPX-553,Mitochondrial isocitrate dehydrogenase complex (NAD+),Mitochondrial,3,-0.1344,0.1904,-0.4017,0.0236,-0.2674,2.719,0.042,3.3098,3.6191,1.3177
+CPX-6121,TOM40 mitochondrial outer membrane translocase complex,Mitochondrial,5,0.0479,0.218,-0.1379,0.0169,-0.1858,0.668,0.004,0.1021,0.133,1.3075
+CPX-561,Mitochondrial respiratory chain complex II,Mitochondrial,3,-0.9911,0.3318,-1.448,0.0251,-0.4569,9.889,0.057,1.0555,1.3557,1.2845
+CPX-577,Mitochondrial respiratory chain complex I,Mitochondrial,35,-1.0022,0.5472,-1.6617,0.0421,-0.6594,2.893,0.017,1.504,1.9214,1.281
+CPX-6123,Mitochondrial respiratory chain complex IV,Mitochondrial,9,-0.6477,0.2972,-1.1864,0.0262,-0.5388,0.828,0.006,1.9492,2.494,1.2796
+CPX-2469,Multiaminoacyl-tRNA synthetase complex,Cytosolic_Nuclear,5,0.1098,0.0588,0.1023,0.0129,-0.0076,0.821,0.039,0.6205,0.783,1.2619
+CPX-2216,Mitochondrial 2-oxoisovalerate dehydrogenase complex,Mitochondrial,3,-0.6591,0.3912,-1.0523,0.0323,-0.3932,0.71,0.005,1.2064,1.5067,1.2489
+CPX-5641,Mitochondrial NIAUFX iron-sulfur cluster assembly complex,Mitochondrial,4,-0.9299,1.5769,-2.2512,0.1276,-1.3213,15.024,0.098,2.2254,2.7219,1.2422
+CPX-2522|CPX-2535|CPX-2849|CPX-707,"CCR4-NOT mRNA deadenylase complex, CNOT6L-CNOT7 variant",Cytosolic_Nuclear,4,0.0592,0.1029,0.0902,0.0106,0.031,0.252,0.003,0.1834,0.2978,1.2413
+CPX-6151,Mitochondrial proton-transporting ATP synthase complex,Mitochondrial,12,-0.4729,0.2514,-0.9655,0.0186,-0.4926,1.589,0.009,2.0987,2.5222,1.1973
+CPX-26416,Gamma tubulin ring complex,Cytosolic_Nuclear,5,0.0881,0.1337,0.1156,0.0127,0.0275,0.376,0.003,0.6312,0.7538,1.1881
+CPX-5225,28S mitochondrial small ribosomal subunit,Mitochondrial,21,-0.8871,0.4989,-1.2373,0.0444,-0.3502,4.622,0.037,1.4429,1.7091,1.1861
+CPX-5226,39S mitochondrial large ribosomal subunit,Mitochondrial,47,-1.1111,0.6037,-1.2985,0.0499,-0.1874,1.718,0.012,1.2282,1.4437,1.1755
+CPX-560,Mitochondrial respiratory chain complex III,Mitochondrial,7,-0.2456,0.3187,-0.658,0.0235,-0.4124,3.841,0.021,3.5972,3.5951,1.1393
+CPX-20447|CPX-26690,"Cortical microtubule stabilization complex, KANK2 variant",Cytosolic_Nuclear,5,0.0802,0.1156,0.1689,0.0078,0.0887,0.254,0.001,1.337,1.5477,1.1385
+CPX-2490|CPX-2579|CPX-2580|CPX-2583|CPX-2586|CPX-2592|CPX-2663|CPX-2668,"Actin-related protein 2/3 complex, ARPC1A-ACTR3B-ARPC5 variant",Cytosolic_Nuclear,4,0.1366,0.0567,0.2115,0.0089,0.0749,0.503,0.012,2.2518,2.5452,1.1303
+CPX-9581,"Phosphorylase kinase, liver variant",Cytosolic_Nuclear,3,0.1236,0.0085,0.174,0.0016,0.0505,0.001,0.0,1.0742,1.2048,1.1216
+CPX-1099,B-WICH chromatin remodelling complex,Cytosolic_Nuclear,4,0.1345,0.0845,0.2231,0.0139,0.0887,0.203,0.005,1.5865,1.7953,1.1209
+CPX-8304,UFM1 ribosome E3 ligase complex,Cytosolic_Nuclear,3,0.1175,0.0992,0.2401,0.0078,0.1225,1.105,0.007,0.6516,0.7432,1.1167
+CPX-4943|CPX-4944,"Exocyst, EXOC6 variant",Cytosolic_Nuclear,6,0.0436,0.0668,0.1196,0.0082,0.076,0.202,0.003,3.423,3.8705,1.1075
+CPX-3282,Syndecan-1-syntenin-1-ALIX complex,Cytosolic_Nuclear,3,0.1604,0.1531,0.3286,0.0105,0.1682,0.932,0.004,1.024,1.1433,1.0935
+CPX-2450,UTP-A complex,Cytosolic_Nuclear,6,0.0584,0.0843,0.1375,0.0085,0.0791,0.184,0.002,1.9335,2.2351,1.0918
+CPX-1080,CRD-mediated mRNA stability complex,Cytosolic_Nuclear,4,0.1762,0.1515,0.1777,0.0159,0.0015,1.526,0.017,2.0508,2.2472,1.0906
+CPX-26352,Dynactin complex,Cytosolic_Nuclear,4,0.2192,0.2881,0.2854,0.0194,0.0662,1.503,0.007,2.1161,2.3123,1.0892
+CPX-8081,Rixosome RNA degradation complex,Cytosolic_Nuclear,5,0.1078,0.2147,0.0732,0.0169,-0.0346,1.328,0.008,0.6419,0.7996,1.0881
+CPX-6036,Eukaryotic translation initiation factor 3 complex,Cytosolic_Nuclear,13,0.1301,0.1406,0.2552,0.0112,0.1251,2.39,0.015,1.6369,1.7941,1.082
+CPX-265,Telomerase holoenzyme complex,Cytosolic_Nuclear,4,0.1179,0.1325,0.1479,0.0075,0.03,1.066,0.003,2.1539,2.3619,1.0816
+CPX-329,ESCRT-III complex,Cytosolic_Nuclear,7,0.2225,0.3998,0.2598,0.0278,0.0372,1.551,0.007,0.5432,0.586,1.0806
+CPX-5961|CPX-5963|CPX-5965|CPX-5966,"Mitochondrial calcium uniporter complex, MICU1-MICU2 variant",Mitochondrial,3,0.0561,0.113,-0.269,0.0072,-0.3251,0.248,0.001,0.1154,0.1213,1.075
+CPX-2716,Eukaryotic translation initiation factor 2 complex,Cytosolic_Nuclear,3,0.1661,0.1624,0.3761,0.0225,0.21,2.347,0.045,0.852,0.9215,1.0737
+CPX-2876|CPX-2877,Ribonuclease MRP complex,Cytosolic_Nuclear,4,0.1313,0.136,0.1633,0.0132,0.032,0.367,0.003,1.9449,2.1235,1.0733
+CPX-2511,Small ribosomal subunit processome,Cytosolic_Nuclear,20,0.2138,0.1906,0.2402,0.0158,0.0264,0.471,0.003,1.2658,1.3665,1.0687
+CPX-5621|CPX-5622|CPX-8738,Oligosaccharyltransferase complex A,Cytosolic_Nuclear,3,0.2433,0.1172,0.3174,0.0078,0.0741,0.615,0.003,1.1145,1.1898,1.0675
+CPX-2688,UTP-B complex,Cytosolic_Nuclear,5,0.0723,0.1504,0.1093,0.0107,0.0369,0.353,0.002,2.1819,2.4638,1.0607
+CPX-1076,mCRD-poly(A)-bridging complex,Cytosolic_Nuclear,4,0.1089,0.115,0.2145,0.0145,0.1056,0.702,0.011,1.7716,1.9377,1.0557
+CPX-2837,CIAO1-CIAO2B-CIAO3-MMS19 cytosolic iron-sulfur protein assembly complex,Cytosolic_Nuclear,3,0.2174,0.2233,0.2647,0.0144,0.0473,2.035,0.009,1.7787,1.8662,1.049
+CPX-2940,MCM complex,Cytosolic_Nuclear,4,0.0155,0.0488,-0.2067,0.0076,-0.2223,0.036,0.001,0.1237,0.1296,1.0474
+CPX-2391|CPX-2392|CPX-2539|CPX-26417|CPX-26421|CPX-26429|CPX-26435|CPX-26441|CPX-26448|CPX-26450|CPX-26451|CPX-26454|CPX-26458|CPX-26463|CPX-26465|CPX-26467|CPX-26472|CPX-26479|CPX-26480|CPX-26481|CPX-26485|CPX-26487|CPX-26489|CPX-26495|CPX-26502|CPX-26506|CPX-26509|CPX-26552|CPX-2705|CPX-6033,U4/U6.U5 small nuclear ribonucleoprotein complex,Cytosolic_Nuclear,4,0.0689,0.0963,0.0101,0.011,-0.0588,0.434,0.006,2.3997,2.5731,1.0472
+CPX-5223,40S cytosolic small ribosomal subunit,Cytosolic_Nuclear,31,0.2135,0.1475,0.3375,0.0119,0.1241,0.94,0.006,1.3206,1.3893,1.0463
+CPX-2386,DNA-directed RNA polymerase I complex,Cytosolic_Nuclear,5,0.2959,0.3984,0.3327,0.0316,0.0368,0.597,0.004,0.7373,0.7711,1.0441
+CPX-5183|CPX-7664|CPX-7665,60S cytosolic large ribosomal subunit,Cytosolic_Nuclear,36,0.2316,0.2535,0.3575,0.0204,0.126,1.664,0.011,1.2583,1.3177,1.0413
+CPX-6174,Mitochondrial glutamyl-tRNA(Gln) amidotransferase complex,Mitochondrial,3,-0.398,0.3873,-0.377,0.0295,0.0211,1.737,0.01,0.781,0.819,1.0383
+CPX-1910,BLOC-1 complex,Cytosolic_Nuclear,3,0.5485,0.5729,0.6744,0.0437,0.1259,1.266,0.007,2.0122,2.0768,1.0321
+CPX-2846,PeBoW complex,Cytosolic_Nuclear,3,0.056,0.0908,0.1057,0.0078,0.0497,0.856,0.006,0.1467,0.1508,1.0274
+CPX-2391|CPX-26435|CPX-26502|CPX-26506,U4/U6.U5 small nuclear ribonucleoprotein complex,Cytosolic_Nuclear,3,0.0135,0.1113,-0.0029,0.0135,-0.0164,0.438,0.006,0.0982,0.1007,1.0264
+CPX-550,Ndc80 complex,Cytosolic_Nuclear,4,0.0555,0.1265,0.0575,0.0127,0.002,1.035,0.01,0.1347,0.138,1.025
+CPX-2211,Commander complex,Cytosolic_Nuclear,3,0.0411,0.1389,0.0323,0.0137,-0.0088,0.824,0.008,0.1204,0.1231,1.0237
+CPX-476|CPX-591|CPX-592|CPX-593|CPX-600,"Nuclear exosome complex, DIS3-EXOSC10 variant",Cytosolic_Nuclear,8,0.0131,0.1255,0.0086,0.0088,-0.0045,0.233,0.001,0.1016,0.1036,1.0195
+CPX-873,Nuclear pore complex,Cytosolic_Nuclear,12,0.05,0.1732,0.0628,0.0164,0.0128,0.784,0.007,0.1136,0.1152,1.0191
+CPX-1860,Anaphase-promoting core complex,Cytosolic_Nuclear,10,0.0492,0.2757,0.0594,0.023,0.0102,1.073,0.007,0.1025,0.1042,1.0173
+CPX-6031,Survival motor neuron complex,Cytosolic_Nuclear,7,0.0107,0.1845,0.0398,0.0144,0.0291,1.046,0.006,0.0969,0.0984,1.0152
+CPX-2470|CPX-6904|CPX-6905|CPX-6912,"Vacuolar proton translocating ATPase complex, ATP6V0A1 variant",Cytosolic_Nuclear,7,0.0956,0.1989,0.1924,0.0135,0.0968,1.073,0.005,0.1195,0.1208,1.0109
+CPX-2373,General transcription factor TFIIIC complex,Cytosolic_Nuclear,5,0.1228,0.4021,0.1299,0.0341,0.0071,0.44,0.003,0.1101,0.1107,1.0066
+CPX-6129|CPX-6130,"TIM23 mitochondrial inner membrane pre-sequence translocase complex, TIM17A variant",Mitochondrial,5,-0.5544,0.941,-1.4869,0.0737,-0.9325,20.926,0.128,1.7968,1.8032,1.0036
+CPX-6503,GPI-anchor transamidase complex,Cytosolic_Nuclear,4,-0.0013,0.1309,0.0308,0.0128,0.0322,0.448,0.004,0.0878,0.0881,1.0011
+CPX-8343,Eukaryotic translation initiation factor 2B complex,Cytosolic_Nuclear,5,-0.0141,0.0865,0.012,0.0105,0.0261,0.34,0.005,0.0868,0.0868,1.0007
+CPX-979,Condensin I complex,Cytosolic_Nuclear,3,-0.0064,0.1982,-0.0452,0.015,-0.0388,1.597,0.009,0.088,0.0881,1.0006
+CPX-5149|CPX-5150,"AP-2 Adaptor complex, alpha1 variant",Cytosolic_Nuclear,3,0.0372,0.0063,0.0878,0.005,0.0506,0.004,0.003,,,1.0
+CPX-2656,Ribosome quality control complex,Cytosolic_Nuclear,3,-0.0708,0.1796,-0.014,0.0185,0.0569,1.246,0.013,0.1092,0.1081,0.9892
+CPX-2391|CPX-26415|CPX-26435|CPX-26499|CPX-26502|CPX-26553|CPX-26554|CPX-26558,U4/U6.U5 small nuclear ribonucleoprotein complex,Cytosolic_Nuclear,3,-0.037,0.1196,-0.0833,0.0084,-0.0463,0.753,0.004,0.0994,0.0971,0.9778
+CPX-6148,TTT complex,Cytosolic_Nuclear,3,-0.1178,0.2769,-0.1308,0.0245,-0.013,0.38,0.003,0.1255,0.1227,0.9773
+CPX-1949,Elongator holoenzyme complex,Cytosolic_Nuclear,5,-0.2086,0.5939,-0.1959,0.0531,0.0126,3.043,0.024,1.3779,1.3009,0.9442
+CPX-8623|CPX-8624|CPX-8625,"miRNA RISC complex, TNRC6A variant",Cytosolic_Nuclear,3,-0.0997,0.0034,-0.0489,0.0045,0.0508,0.0,0.0,0.325,0.2988,0.9196

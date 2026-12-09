@@ -1,0 +1,13 @@
+{
+  "basal_ols_slope_prot_on_rna": 0.5051,
+  "basal_ols_intercept": -2.5236,
+  "collapsed_vs_bg_stability_tau0_p": 0.34725442751364377,
+  "collapsed_vs_bg_basal_rna_tpm_p": 0.00039120598783460523,
+  "global_ilr_euclidean_cosine_tic10_vs_htn_norm": 0.03817,
+  "global_tcm_riemannian_cosine_tic10_vs_htn_norm": 0.00703,
+  "riemannian_cosine_perm_p_two_sided": 0.8142,
+  "global_ilr_euclidean_cosine_tic10_vs_htn_static": 0.03489,
+  "global_tcm_riemannian_cosine_tic10_vs_htn_static": 0.06023,
+  "top10_sink_PB_pearson_r_tic10_vs_htn_norm": -0.0651,
+  "top10_sink_PB_pearson_r_tic10_vs_htn_static": 0.037
+}

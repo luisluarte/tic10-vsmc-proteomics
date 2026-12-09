@@ -1,0 +1,50 @@
+{
+  "runtime_seconds": 31.06,
+  "test1_inverse_deconvolution": {
+    "n_chamber_substrates": 320,
+    "n_clpx_1hop_substrates": 48,
+    "n_clpx_disconnected_substrates": 272,
+    "raw_depletion_neff": 148.777,
+    "raw_depletion_gini": 0.6411,
+    "deconvolved_primary_sink_neff": 107.913,
+    "deconvolved_primary_sink_gini": 0.7403,
+    "clpxp_selective_null_neff_mean": 58.363,
+    "clpxp_selective_null_neff_sd": 2.235,
+    "mc_p_neff_exceeds_clpxp_null": 0.001,
+    "sig_primary_sinks_clpx_1hop": 16,
+    "sig_primary_sinks_clpx_disconnected": 68,
+    "sig_primary_sinks_non_clpx_monomers": 36,
+    "clpxp_null_expected_non_clpx_sig": 4.12,
+    "mc_p_non_clpx_sig_exceeds_null": 0.001,
+    "non_clpx_positive_sink_flux_share_pct": 83.69,
+    "mannwhitney_p_clpx_vs_non_clpx_z": 0.7664906774549324,
+    "cross_agonist_non_clpx_monomer_j_pearson_r": 0.2332,
+    "cross_agonist_non_clpx_monomer_j_spearman_rho": 0.3078,
+    "cross_agonist_non_clpx_monomer_j_p": 0.000563365613464417
+  },
+  "test2_forward_precision_counterfactuals": {
+    "tier1_best_rho_all2807": 0.0,
+    "tier1_best_all2807_r": 0.56113,
+    "tier1_best_rho_non_clpx_monomers": 0.0,
+    "tier1_best_non_clpx_monomer_r": 0.33904,
+    "tier1_best_rho_block192": 0.45,
+    "tier1_best_block192_r": 0.09713,
+    "tier2_best_rho_all2807": 0.0,
+    "tier2_best_all2807_r": 0.57022
+  },
+  "test3_stoichiometric_fracture_and_chart_entropy": {
+    "n_mito_ebi_complexes": 14,
+    "n_cyto_ebi_complexes": 50,
+    "mito_median_fracture_F": 1.9917,
+    "mito_mean_fracture_F": 6.2485,
+    "cyto_median_fracture_F": 1.5911,
+    "cyto_mean_fracture_F": 2.5263,
+    "mannwhitney_p_mito_gt_cyto_fracture": 0.07081930626065192,
+    "n_matched_sbp_chart_pairs": 30,
+    "mito_mean_delta_logdet_theta": -1.5483,
+    "cyto_matched_mean_delta_logdet_theta": -0.4347,
+    "did_delta_logdet_mito_minus_cyto": -1.1137,
+    "exact_252_perm_p_entropy_increase": 0.0516,
+    "exact_252_perm_p_two_sided": 0.1032
+  }
+}

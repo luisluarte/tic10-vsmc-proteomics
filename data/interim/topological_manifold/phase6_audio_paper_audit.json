@@ -1,0 +1,83 @@
+{
+  "script_path": "paper/winner_model/winner_model_audio_script.md",
+  "output_mp3_path": "paper/winner_model/winner_model_audio_paper.mp3",
+  "tts_engine": "Kokoro-82M v1.0 ONNX (kokoro-onnx)",
+  "voice": "af_heart",
+  "speed": 1.24,
+  "lint_report": {
+    "num_chapters": 6,
+    "chapter_titles": [
+      "Chapter 0: Prologue and Audio Abstract",
+      "Chapter 1: Introduction \u2014 The Abundance-Silent Proteolysis Paradox",
+      "Chapter 2: Methods \u2014 Biophysical, Inverse, and Dynamical Operators of the Winner Model",
+      "Chapter 3: Results \u2014 Seven Empirical Tests From Noise Ceilings to Chronic Simplex Balance",
+      "Chapter 4: Discussion \u2014 Virtual Cells, Membrane Resistors, and Anti-Sycophancy",
+      "Chapter 5: Conclusion \u2014 A Blueprint for Post-Translational Systems Pharmacology"
+    ],
+    "spoken_paragraph_count": 114,
+    "spoken_word_count": 4748,
+    "four_beat_occurrences": {
+      "problem_to_solve": 22,
+      "rationale": 23,
+      "intuitive": 22,
+      "formal": 24
+    }
+  },
+  "utterance_breath_units": 227,
+  "duration_seconds": 2660.567,
+  "duration_minutes": 44.34,
+  "mp3_size_bytes": 63856508,
+  "mp3_size_mb": 60.9,
+  "sample_rate_hz": 44100,
+  "channels": 1,
+  "bit_rate_bps": 192008,
+  "measured_final_lufs": -16.3,
+  "measured_final_true_peak_dbtp": -1.65,
+  "measured_final_lra_lu": 2.3,
+  "embedded_chapter_count": 6,
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Chapter 0: Prologue and Audio Abstract",
+      "start_sec": 0.35,
+      "end_sec": 281.552,
+      "duration_sec": 281.202
+    },
+    {
+      "index": 1,
+      "title": "Chapter 1: Introduction \u2014 The Abundance-Silent Proteolysis Paradox",
+      "start_sec": 281.552,
+      "end_sec": 468.839,
+      "duration_sec": 187.287
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2: Methods \u2014 Biophysical, Inverse, and Dynamical Operators of the Winner Model",
+      "start_sec": 468.839,
+      "end_sec": 1358.349,
+      "duration_sec": 889.509
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3: Results \u2014 Seven Empirical Tests From Noise Ceilings to Chronic Simplex Balance",
+      "start_sec": 1358.349,
+      "end_sec": 2281.383,
+      "duration_sec": 923.034
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4: Discussion \u2014 Virtual Cells, Membrane Resistors, and Anti-Sycophancy",
+      "start_sec": 2281.383,
+      "end_sec": 2528.81,
+      "duration_sec": 247.427
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5: Conclusion \u2014 A Blueprint for Post-Translational Systems Pharmacology",
+      "start_sec": 2528.81,
+      "end_sec": 2660.567,
+      "duration_sec": 131.757
+    }
+  ],
+  "wall_clock_synthesis_seconds": 343.1
+}

@@ -1,0 +1,22 @@
+{
+  "abs_log2FC": {
+    "auroc": 0.4645,
+    "mann_whitney_p": 0.7484905292051404
+  },
+  "node_weighted_degree_alone": {
+    "auroc": 0.8915,
+    "mann_whitney_p": 8.068332168047089e-14
+  },
+  "linear_diffusion_potential": {
+    "auroc": 0.5958,
+    "mann_whitney_p": 0.035458244914124845
+  },
+  "tcm_raw_diff_stiffness_harmonic": {
+    "auroc": 0.7655,
+    "mann_whitney_p": 2.514643401677592e-07
+  },
+  "tcm_relative_baseline_normed_diff_stiffness": {
+    "auroc": 0.4471,
+    "mann_whitney_p": 0.8415867325740316
+  }
+}

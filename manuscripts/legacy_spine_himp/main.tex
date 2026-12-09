@@ -1,0 +1,581 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.7in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{xcolor}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+\raggedbottom
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{authblk}
+\usepackage{fancyhdr}
+\usepackage[raggedright]{titlesec}
+\usepackage{hyperref}
+
+\definecolor{biorxivblue}{HTML}{1B4F72}
+\definecolor{biorxivgray}{HTML}{555555}
+\definecolor{accentred}{HTML}{B03A2E}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=biorxivblue,
+  citecolor=biorxivblue,
+  urlcolor=biorxivblue,
+  pdftitle={Resolving the Target Paradox in TIC10/ONC201 Proteomics via Hierarchical Network Deconvolution and Pareto-Optimal Inverse Optimization},
+  pdfauthor={SPINE Proteomics Research Team}
+}
+
+% bioRxiv-style preprint header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{biorxivgray}\textit{bioRxiv preprint} (Computational Systems Biology \& Quantitative Proteomics)}
+\fancyhead[R]{\small\color{biorxivgray}\thepage}
+\fancyfoot[C]{\small\color{biorxivgray}Open-science repository: \texttt{/proteomics} \textbar{} Preprint manuscript compiled directly from verified pipeline outputs}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyhead[L]{\small\bfseries\color{biorxivblue}bioRxiv PREPRINT \textbar{} SYSTEMS PHARMACOLOGY \& PROTEOMICS}
+  \fancyhead[R]{\small\color{biorxivgray}Preprint Manuscript}
+  \fancyfoot[C]{\small\color{biorxivgray}This manuscript synthesizes verified outputs from the open-science \texttt{proteomics} repository.}
+  \renewcommand{\headrulewidth}{0.8pt}
+  \renewcommand{\footrulewidth}{0.2pt}
+}
+
+\title{\vspace{-1.0em}\Large\bfseries Resolving the Target Paradox in TIC10/ONC201 Proteomics via Hierarchical Network Deconvolution and Pareto-Optimal Inverse Optimization}
+
+\author[1]{SPINE Proteomics Research Team}
+\affil[1]{\small Open-Science Quantitative Proteomics \& Network Pharmacology Archive (\texttt{/proteomics})}
+\date{}
+
+\begin{document}
+
+\twocolumn[{
+\begin{@twocolumnfalse}
+\maketitle
+\thispagestyle{firstpage}
+\vspace{-1.5em}
+\begin{center}
+\rule{\textwidth}{0.6pt}
+\end{center}
+\begin{abstract}
+\noindent\textbf{Background:} Label-free quantitative proteomics routinely captures dramatic downstream pathway collapses following pharmacological perturbation, yet frequently fails to highlight the true upstream drug targets. Under TIC10 (ONC201) treatment, core enzymatic and signaling initiators such as the mitochondrial protease CLPP ($\log_2\text{FC}=+0.029$, $\text{FDR}=0.958$), AKT1 ($\log_2\text{FC}=+0.385$, $\text{FDR}=0.540$), and MAPK1 ($\log_2\text{FC}=+0.096$, $\text{FDR}=0.618$) undergo functional state changes without significant abundance shifts---a phenomenon we formalize as the \emph{Target Paradox}.
+
+\noindent\textbf{Methods \& Results:} Across a label-free quantitative proteome of $6,040$ proteins ($n=5$ Control vs.\ $n=5$ TIC10, quantified via the $10$ matched \texttt{Intensity} columns in \texttt{combined\_protein.tsv}), filtering ($5,252$ retained) and \texttt{limma} empirical Bayes modeling identified $185$ differentially expressed proteins ($\text{FDR}<0.05$) and $94$ high-magnitude effectors ($86$ downregulated, $8$ upregulated at $|\log_2\text{FC}|\ge 1$). A four-pipeline imputation audit (MinProb, NA-aware \texttt{limma}, QRILC, KNN) confirmed $97.8\%$ hit concordance ($177/181$ MinProb hits validated without imputation; Spearman $r=0.9404$ globally) while isolating $4$ imputation-sensitive hits. Over-representation and gene set enrichment analyses (ORA over $5,242$ mapped Entrez IDs; GSEA across $104$ pathways / $15,556$ pairs) coupled with $1,000$-iteration parametric bootstrap stability ($S_{\text{lesi}}$; $3,412$ core drivers) revealed severe collapse of NADH-to-ubiquinone electron transport ($\text{ES}=0.88$) and mitochondrial translation. Mapping these signals onto a $2,807$-node, $109,584$-edge STRING v12.0 network via S.P.I.N.E.\ diffusion showed that forward models---including linear propagation ($\alpha\approx 0.317$, $r=0.4972$), GraphSAGE, APPNP, GAT, Louvain-partitioned diffusion, and Hierarchical Bayesian Optimization---hit an empirical ceiling where per-node NRMSE exceeds $60\%$ at extreme effectors and bridge/sink masking drops correlation to $r=0.031$--$0.040$. To overcome this ceiling, we combined Taylor deformation flux ($S_{ij}$) and PyTorch autograd edge rewiring ($245/962$ target-adjacent edges rewired: $133$ suppressed, $112$ induced) with Hierarchical Iterative Message-Passing (HIMP; $57$ bipartite bridges pruned to $\theta=0.01$, LOOCV $r=0.4983$), hyperbolic spectral eigen-deconvolution, and Pareto-optimal Elastic-Net Log-Cosh inverse optimization. Sweeping target counts $T\in[1,100]$ at $K=150$ edges identified a global optimum at $T=20$ ($65.58\%$ explained variance, permutation $p=0.02$), reconstructing a $72$-node, $75$-edge causal subnetwork that recovers suppressed upstream hubs including SDHA ($x=-5.000$), HSPA9 ($-4.780$), HSPA8 ($-4.676$), HSP90AA1 ($-4.093$), MRPL2 ($-4.071$), and CLPP ($-2.562$).
+
+\noindent\textbf{Conclusion:} Combining statistical auditing, leading-edge stability, spectral network deconvolution, and sparse inverse optimization resolves the Target Paradox without requiring time-series proteomics, providing a reproducible open-science framework for mechanistic drug target discovery.
+\end{abstract}
+\begin{center}
+\rule{\textwidth}{0.6pt}
+\end{center}
+\vspace{0.6em}
+\end{@twocolumnfalse}
+}]
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+
+A central frustration in quantitative proteomics and systems pharmacology is that a drug's primary molecular target often looks completely unremarkable in a differential expression table. When cells are treated with a small molecule and profiled by label-free mass spectrometry (LC-MS/MS), standard statistical pipelines produce a ranked list of proteins whose total abundance increased or decreased. While this list faithfully catalogs the downstream wreckage---collapsed metabolic pathways, depleted ribosomal subunits, or induced stress proteins---it systematically misses the upstream switch that triggered the cascade.
+
+We refer to this discrepancy as the \textbf{Target Paradox}. Proteins that initiate pharmacological cascades frequently act through \emph{allosteric activation, conformational switching, post-translational modification, or catalytic hyperactivation} rather than changes in copy number. Imagine a fire alarm pulled inside a large building: the alarm lever itself does not multiply in mass or disappear, yet its state change causes hundreds of occupants to evacuate down specific stairwells. If an observer only counts how many people are standing in each room before and after the alarm, the evacuated rooms show massive numerical change while the alarm box registers zero change in physical count.
+
+TIC10 (ONC201) provides a canonical biological illustration of this paradox. Initially characterized as a dual inhibitor of AKT and ERK signaling that triggers FOXO3a nuclear translocation and TRAIL (TNFSF10) induction \citep{allen2013dual}, and subsequently established as a direct allosteric agonist of the mitochondrial caseinolytic protease P (CLPP) \citep{ishizawa2019mitochondrial}, TIC10 unleashes an integrated stress response (ISR; ATF4/DDIT3) alongside catastrophic proteolysis of mitochondrial oxidative phosphorylation (OXPHOS) and mitoribosomal substrates. Yet in steady-state whole-cell label-free quantitative proteomics ($n=5$ Control vs.\ $n=5$ TIC10), CLPP displays virtually zero net abundance change ($\log_2\text{FC}=+0.029$, Benjamini--Hochberg $\text{FDR}=0.958$), and canonical signaling nodes AKT1 ($\log_2\text{FC}=+0.385$, $\text{FDR}=0.540$) and MAPK1 ($\log_2\text{FC}=+0.096$, $\text{FDR}=0.618$) likewise remain statistically silent. Conversely, downstream effectors in Complex I, Complex II, iron--sulfur cluster biogenesis, and mitochondrial translation---such as TXN2 ($\log_2\text{FC}=-4.166$), GFM2 ($\log_2\text{FC}=-3.752$), and FDX2 ($\log_2\text{FC}=-3.274$)---exhibit severe depletion.
+
+In principle, projecting proteomics data onto a protein--protein interaction (PPI) network should bridge upstream targets and downstream effectors. However, standard \emph{forward} network diffusion models (which simulate signal flowing outward from observed protein fold changes across static databases such as STRING \citep{szklarczyk2023string}) fail in two fundamental ways. First, because upstream initiators have near-zero observed $\log_2\text{FC}$, forward propagation starts with no signal at the true source. Second, static PPI databases encode \emph{every physically plausible interaction} across all cellular contexts, creating dense transitive shortcuts that dilute perturbation-specific signaling and cause both linear diffusion and deep Graph Neural Networks (GraphSAGE, APPNP, GAT) to fail on extreme effectors.
+
+To resolve the Target Paradox rigorously, we present a unified, multi-stage computational architecture synthesizing every analytical layer in our open-science proteomics framework:
+\begin{enumerate}
+  \item \textbf{Audited Differential Expression \& Stability Weighting:} Rigorous preprocessing, empirical Bayes linear modeling (\texttt{limma}), a four-pipeline missing-value imputation audit, and a $B=1,000$ parametric bootstrap \emph{Leading-Edge Stability Index} ($S_{\text{lesi}}$) paired with a Lin-similarity Gene Ontology (GO) causal DAG and Boruta/Firth feature selection.
+  \item \textbf{Forward Network Physics \& Autograd Rewiring (S.P.I.N.E.):} The \emph{Systemic Protein Interaction Network Evaluator}, combining steady-state Markov diffusion, $O(1)$ Taylor Deformation Flux, and PyTorch L-BFGS-B edge rewiring, alongside systematic forward-model benchmarking that empirically proves the ceiling of forward propagation.
+  \item \textbf{Hierarchical Deconvolution \& Pareto Inverse Optimization (HIMP):} A two-scale (micro L-BFGS-B + macro sep-CMA-ES) bipartite bridge pruning engine, hyperbolic spectral eigen-deconvolution, and Elastic-Net Log-Cosh inverse optimization across a Pareto-optimal subnetwork ($K=150$ edges, $T=20$ targets) that recovers silent upstream drivers directly from static downstream proteomics.
+\end{enumerate}
+
+Every equation, hyperparameter, gene symbol, and statistical claim reported here traces directly to verified scripts, data artifacts, and diagnostic figures in the open-science repository, with full disclosure of stochastic caveats and unpersisted intermediate outputs.
+
+% ==============================================================================
+\section{Methods}
+% ==============================================================================
+
+To make each mathematical operator transparent to both quantitative modelers and experimental biologists, every subsection below pairs plain-English physical intuition with exact formal equations and implementation parameters.
+
+% ------------------------------------------------------------------------------
+\subsection{Differential Expression and Four-Pipeline Imputation Audit}
+% ------------------------------------------------------------------------------
+
+\textbf{Intuition.} Mass spectrometry does not miss proteins at random: low-abundance proteins often fall below the instrument's detection floor, producing missing values (NAs) in the condition where a protein was suppressed. Filling those missing cells with a tiny simulated number (left-censored imputation) recovers biologically real dropouts, but risks artificially shrinking within-group variance and creating false positives if a protein happens to be missing in multiple replicates. We therefore run the primary pipeline alongside three alternative missing-data strategies---including an imputation-free model---to verify which hits are genuine biological changes and which depend on imputation.
+
+\textbf{Preprocessing and Linear Modeling.} Starting from the quantitative proteomics \texttt{combined\_protein.tsv} matrix ($6,040$ proteins across $65$ columns, including $5$ Control replicates \texttt{Control\_1..5} and $5$ TIC10-treated replicates \texttt{Tratamiento\_1..5}), exact zero values in the $10$ matched \texttt{(Control|Tratamiento)\_[0-9]+ Intensity} columns were recoded as \texttt{NA} (whereas \texttt{DE\_analysis.R} names the resulting \texttt{QFeatures} assay containers \texttt{*\_maxlfq} internally; filtering directly on \texttt{* MaxLFQ Intensity} columns would retain $5,242$ rather than $5,252$ proteins). Using \texttt{QFeatures} \citep{gatto2023qfeatures}, proteins were filtered to require at least $8$ valid quantifications across all $10$ samples and at least $4$ valid quantifications in at least one experimental arm:
+\begin{equation}
+  n_{\text{valid}} \ge 8 \;\land\; \bigl(n_{\text{ctrl}} \ge 4 \;\lor\; n_{\text{trat}} \ge 4\bigr).
+  \label{eq:filter}
+\end{equation}
+This filter retained $5,252$ proteins ($87.0\%$), removing $788$ sparse features while preserving asymmetric condition-specific dropouts. Intensities were $\log_2$-transformed, centered by sample-wise median subtraction, and imputed via \texttt{MinProb} (left-censored Gaussian draws modeling Missing Not At Random, MNAR, detection limits \citep{lazar2016accounting}). Differential abundance for each protein $i$ was modeled in \texttt{limma} \citep{ritchie2015limma} using the cell-means design $\sim 0 + \text{condition}$ and contrast $\text{Treatment} - \text{Control}$, followed by empirical Bayes variance moderation with intensity-trend estimation and outlier robustness (\texttt{eBayes(trend = TRUE, robust = TRUE)}) and Benjamini--Hochberg False Discovery Rate (FDR) control \citep{benjamini1995controlling}.
+
+To rank downstream effectors by joint biological magnitude and statistical confidence without numerical underflow, we define the $\pi$-score:
+\begin{equation}
+  \pi_i = \lvert \log_2\text{FC}_i \rvert \times \Bigl(-\log_{10}\bigl(\text{adj.P.Val}_i + 10^{-300}\bigr)\Bigr).
+  \label{eq:piscore}
+\end{equation}
+
+\textbf{Four-Pipeline Statistical Audit.} To quantify sensitivity to missing-data assumptions, the identical $5,252$-protein matrix was audited across four parallel \texttt{limma} pipelines: (i) \textbf{MinProb} (primary pipeline), (ii) \textbf{NA-Aware \texttt{limma}} (no imputation; linear fit on observed replicates only), (iii) \textbf{QRILC} (Quantile Regression Imputation of Left-Censored data \citep{lazar2016accounting}), and (iv) \textbf{KNN} ($k$-nearest neighbors imputation). Global $p$-value calibration was assessed via the genomic/proteomic inflation factor:
+\begin{equation}
+  \lambda = \frac{\operatorname{median}\bigl(\chi^2_{1,\,1-P_i}\bigr)}{\chi^2_{1,\,0.5}}, \quad \chi^2_{1,\,0.5} \approx 0.4549.
+  \label{eq:lambda}
+\end{equation}
+Hits significant under MinProb ($\text{FDR}<0.05$) but non-significant under NA-aware \texttt{limma} were isolated as imputation-sensitive candidates for manual scrutiny.
+
+% ------------------------------------------------------------------------------
+\subsection{Pathway Enrichment, Leading-Edge Stability (\texorpdfstring{$S_{\text{lesi}}$}{S\_lesi}), Semantic DAG, Boruta Selection, and Interactive Exploration}
+% ------------------------------------------------------------------------------
+
+\textbf{Intuition.} Single-protein lists are noisy, whereas coordinated shifts across an entire biological pathway provide strong collective evidence. However, standard Gene Set Enrichment Analysis (GSEA) uses a single deterministic ranking; if two proteins swap places due to technical LC-MS noise, one might drop out of the ``leading edge.'' By repeatedly shaking each protein's fold change within its own measured standard error ($1,000$ bootstrap draws), we measure how stubbornly a protein stays in the leading edge ($S_{\text{lesi}} \in [0,1]$). We then organize enriched pathways on a semantic map where ``potential energy'' flows downhill from high-impact, specific, and stable pathways toward broader downstream processes.
+
+\textbf{ORA, GSEA, and Parametric Bootstrap Stability.} Over-Representation Analysis (ORA; \texttt{clusterProfiler::enrichGO} \citep{yu2012clusterprofiler}, Biological Process) tested mapped proteins satisfying $\text{adj.P.Val}<0.05$ and $|\log_2\text{FC}|\ge 1.0$ against the mapped background universe of $5,242$ unique Entrez IDs. Continuous GSEA \citep{subramanian2005gene} (\texttt{gseGO}) ranked all mapped proteins by the signed confidence statistic:
+\begin{equation}
+  S_i = \operatorname{sign}(\log_2\text{FC}_i)\,\bigl(-\log_{10} P_i\bigr).
+  \label{eq:gsea_rank}
+\end{equation}
+To quantify leading-edge robustness against heteroskedastic measurement error, each protein's standard error was recovered from its moderated $t$-statistic, $\mathrm{SE}_i = |\log_2\text{FC}_i / t_i|$, and perturbed across $B=1,000$ parametric bootstrap iterations with Gaussian noise $\epsilon_{i,b} \sim \mathcal{N}(0, \eta\,\mathrm{SE}_i^2)$ ($\eta=1.0$). For a given pathway gene set $K$ with leading-edge subset $\mathcal{LE}_b(K)$ in iteration $b$, the Leading-Edge Stability Index is:
+\begin{equation}
+  S_{\text{lesi}}(p) = \frac{1}{B}\sum_{b=1}^{B}\mathbb{I}\!\left(p \in \mathcal{LE}_b(K)\right),
+  \label{eq:slesi}
+\end{equation}
+stratifying protein--pathway pairs into \emph{core drivers} ($S_{\text{lesi}} \ge 0.80$), \emph{context-dependent} ($0.50 \le S_{\text{lesi}} < 0.80$), and \emph{border riders} ($S_{\text{lesi}} < 0.50$). Pathways were prioritized by the composite Enrichment Score:
+\begin{equation}
+  \mathrm{ES}(K) = \overline{S_{\text{lesi}}}(K) \cdot \overline{|\log_2\text{FC}|}(K).
+  \label{eq:pathway_es}
+\end{equation}
+
+\textbf{Semantic Manifold and Causal Vector Field DAG.} Using \texttt{GOSemSim} \citep{yu2010gosemsim} over human GO Biological Process annotations (\texttt{org.Hs.eg.db}), pathway specificity was quantified by Information Content $\mathrm{IC}(K) = -\log_2(|K|/N_{\text{proteome}})$, and pairwise semantic similarity by Lin's metric \citep{lin1998information}:
+\begin{equation}
+  S_{\text{Lin}}(K_i, K_j) = \frac{2\,\mathrm{IC}\bigl(\operatorname{MICA}(K_i,K_j)\bigr)}{\mathrm{IC}(K_i) + \mathrm{IC}(K_j)},
+  \label{eq:lin}
+\end{equation}
+where $\operatorname{MICA}$ is the Most Informative Common Ancestor. Dissimilarities $D_{ij} = 1 - S_{\text{Lin}}(K_i,K_j)$ were compressed into $k=10$ representative eigen-pathways via Partitioning Around Medoids (PAM) \citep{kaufman1990finding} and embedded into $k=3$ Euclidean dimensions via Principal Coordinate Analysis (PCoA). On each node, the implemented scalar deformation potential combines effect magnitude, specificity, and stability:
+\begin{equation}
+  U(K_i) = \overline{|\log_2\text{FC}|}_i \cdot \mathrm{IC}(K_i) \cdot \overline{S_{\text{lesi}}}(K_i)
+  \label{eq:potential_u}
+\end{equation}
+(a companion formalization note writes $|\mathrm{NES}(K_i)|$ in place of $\overline{|\log_2\text{FC}|}_i$ and includes Laplacian Dirichlet energy $E_{\text{Dirichlet}} = U^T L U$ for smoothness). Symmetry is broken downhill from higher to lower potential via the directed vector field:
+\begin{equation}
+  W_{i \to j} = \max\bigl(0,\, U(K_i) - U(K_j)\bigr)\,S_{\text{Lin}}(K_i,K_j),
+  \label{eq:dag_weight}
+\end{equation}
+retaining edges strictly above the $50\text{th}$ percentile of $W_{i\to j}$ to yield an acyclic causal pathway hierarchy.
+
+\textbf{Boruta Feature Selection, Platt Calibration, and Shiny Explorer.} Complementing univariate testing, non-parametric multivariable feature selection was performed on the normalized matrix using \texttt{Boruta} \citep{kursa2010feature} ($\text{maxRuns}=200$, $\text{seed}=420$, \texttt{getImpFruZ}), followed by a $10\times 5$-fold cross-validation loop with inner LOOCV \texttt{ranger} random forests and Firth penalized logistic regression (\texttt{logistf}) \citep{firth1993bias} for Platt probability calibration under small-sample separation ($n=10$). To allow biologists to inspect every pathway and protein stability score interactively, an R Shiny FTP-style GO hierarchy explorer (\texttt{src/app/app.R}) projects the GO DAG onto a navigable tree ranked by $\mathrm{ES}(K)$ with interactive $\log_2\text{FC} \pm \mathrm{SE}$ and $S_{\text{lesi}}$ bar plots.
+
+% ------------------------------------------------------------------------------
+\subsection{S.P.I.N.E.\ Network Physics, Deformation Flux, and Autograd Rewiring}
+% ------------------------------------------------------------------------------
+
+\textbf{Intuition.} Imagine the cell's protein interaction network as an electrical grid or thermal mesh. If two interacting proteins both experience massive, high-confidence abundance changes, the wire connecting them carries heavy biological severity ($W_{AB}$). To predict how a perturbation spreads, linear network diffusion injects the observed protein changes and lets ``heat'' flow across neighbors until equilibrium. Edges where connected proteins end up at wildly different temperatures despite a strong physical wire indicate \emph{topological tension}---meaning the drug likely severed or strained that connection (\emph{Suppression Pressure}). Conversely, proteins with weak baseline physical evidence that suddenly move in lockstep indicate a drug-induced coupling (\emph{Induction Pressure}).
+
+\textbf{Network Construction and Linear Diffusion.} Physical and functional human PPIs (\emph{Homo sapiens}, NCBI taxid \texttt{9606}, $\text{combined\_score} \ge 400$) were retrieved from STRING v12.0 \citep{szklarczyk2023string}, yielding an undirected graph $\mathcal{G}=(\mathcal{V},\mathcal{E})$ with $N=2,807$ proteins and $|\mathcal{E}|=109,584$ unique edges, each assigned physical probability $p_{ij} = \text{combined\_score}/1000 \in [0.4, 1.0]$. Edge biological severity is defined by the \textbf{Robust Coupling Score}:
+\begin{equation}
+  W_{AB} = (\mathrm{LESI}_A \cdot \mathrm{LESI}_B)\,(\log_2\text{FC}_A \cdot \log_2\text{FC}_B),
+  \label{eq:wab}
+\end{equation}
+where $\mathrm{LESI}$ denotes $S_{\text{lesi}}$ in S.P.I.N.E.\ phase 1 (and $-\log_{10}(\text{adj.P.Val}+10^{-300})$ in HIMP). Constructing the column-stochastic transition matrix $M_{ij} = p_{ij} / \sum_k p_{kj}$, discrete heat diffusion iterates $\mathbf{y}^{(t)} = \mathbf{y}_{\text{obs}} + \alpha M \mathbf{y}^{(t-1)}$, converging at steady state to:
+\begin{equation}
+  \mathbf{y}_{\text{pred}} = (I - \alpha M)^{-1}\mathbf{y}_{\text{obs}}, \qquad \alpha \in (0,1).
+  \label{eq:diffusion}
+\end{equation}
+Leave-One-Out Cross-Validation (LOOCV) masks each active node $i$ ($y_{\text{masked}}[i]=0$), solves Eq.~\eqref{eq:diffusion} (or $15$ power iterations), and evaluates Pearson $r$, Spearman $\rho$, RMSE, and range-normalized NRMSE against $\mathbf{y}_{\text{obs}}$.
+
+\textbf{In-Silico Ablation and $O(1)$ Taylor Deformation Flux.} Severing edge $e_{ij}$ ($p_{ij}=p_{ji}=0$) produces a perturbed steady-state error $E_{\text{ko}}$ and systemic collapse $\Delta E_{ij} = E_{\text{ko}} - E_{\text{base}}$. Because $109,584$ matrix inversions scale as $O(|\mathcal{E}|N^3)$, S.P.I.N.E.\ approximates structural tension in $O(1)$ per edge using the steady-state topological gradient $\nabla \mathbf{y}_{ij} = |\mathbf{y}_{\text{pred}}[i] - \mathbf{y}_{\text{pred}}[j]|$, defining \textbf{Deformation Flux} $\Phi_{ij}$ and \textbf{Systemic Importance} $S_{ij}$:
+\begin{equation}
+  \Phi_{ij} = \nabla \mathbf{y}_{ij} \cdot p_{ij}, \qquad S_{ij} = \Phi_{ij} \cdot |W_{ij}|.
+  \label{eq:flux}
+\end{equation}
+Pharmacological rewiring pressures are then quantified as:
+\begin{equation}
+  P_{\text{suppress}}(i,j) = S_{ij}, \qquad P_{\text{induce}}(i,j) = \frac{1 - p_{ij}}{1 + \nabla \mathbf{y}_{ij}}\,|W_{ij}|.
+  \label{eq:pressures}
+\end{equation}
+To learn continuous edge rewiring directly from data, PyTorch automatic differentiation with bounded L-BFGS-B ($p_{ij}^{\text{opt}} \in [0,1]$, $\alpha=0.7$, $50$ iterations) optimizes the $962$ edges directly incident to $8$ canonical TIC10 targets (\texttt{DRD2}, \texttt{CLPP}, \texttt{ATF4}, \texttt{DDIT3}, \texttt{FOXO3}, \texttt{TNFSF10}, \texttt{AKT1}, \texttt{MAPK1}) to minimize $\mathrm{MSE}(\mathbf{y}_{\text{pred}}, \mathbf{y}_{\text{obs}})$, classifying edges with $\Delta p_{ij} \le -0.30$ as \emph{Suppressed}, $\Delta p_{ij} \ge +0.30$ as \emph{Induced}, and $|\Delta p_{ij}| < 0.30$ as \emph{Stable}.
+
+\textbf{Forward Model Benchmarks.} To test whether more expressive forward architectures overcome the Target Paradox, we benchmarked: (i) linear $\alpha$-optimization and KEGG-directed priors ($\Theta_{BA}=0.1$); (ii) local bridge-only and sink-masking LOOCV; (iii) Louvain-partitioned and two-stage hierarchical diffusion ($\alpha_{\text{intra}}=0.60$, $\alpha_{\text{inter}}=0.20$); (iv) GraphSAGE \citep{hamilton2017inductive} augmented with OmniPath directed priors \citep{turei2021integrated} and $64$-dimensional normalized Laplacian eigenmaps; (v) APPNP \citep{klicpera2019predict} and GAT \citep{velickovic2018graph} seeded with DoRothEA A/B transcription factor regulons \citep{garcia2019benchmark}; and (vi) Hierarchical Bayesian Optimization (HBO) evaluated via Generalized Additive Models (GAMs) and paired $t$-tests.
+
+% ------------------------------------------------------------------------------
+\subsection{HIMP Bipartite Deconvolution and Spectral Eigen-Filtering}
+% ------------------------------------------------------------------------------
+
+\textbf{Intuition.} A static PPI map shows every road in a city, not which roads are open during rush hour. HIMP (\emph{Hierarchical Iterative Message-Passing}) zooms in on the $57$ high-severity ``bridge'' highways connecting the $8$ known TIC10 drug targets to the $194$ genes of the top $10$ collapsed pathways, adjusting bridge weights at both the single-protein level and the pathway-enrichment level. We then apply a spectral filter that dampens redundant feedback loops (``echoes'') in the matrix so that shortest-path tracing follows direct causal corridors rather than circling around dense protein complexes.
+
+\textbf{Two-Scale Bridge Optimization.} Given source set $P_A$ ($8$ TIC10 targets) and sink set $P_B$ ($194$ top-$10$-pathway genes), bridge edges connecting $P_A \leftrightarrow P_B$ above the median $|W_{ij}|$ threshold ($57$ severe bridges) are parameterized by weights $\theta_k \in [0.01, 0.99]$ ($w_{ij} = p_{ij}\theta_k$). At \textbf{Level I (Micro-Scale)}, parallel L-BFGS-B \citep{byrd1995limited} ($\alpha_{\text{opt}}=0.315$, $15$ power iterations) minimizes negative LOOCV Pearson correlation $-r(\mathbf{y}_{\text{pred}}, \mathbf{y}_{\text{obs}})$ to yield $\Theta_I$. At \textbf{Level P (Macro-Scale)}, separable CMA-ES (\texttt{sep-CMA-ES} \citep{ros2008simple}, $\sigma=0.1$, initialized at $\Theta_I$) maximizes the regularized GSEA running-sum Enrichment Score of $P_B$:
+\begin{equation}
+  \mathcal{J}_P(\theta) = -\Bigl(\mathrm{ES}(P_B; \mathbf{y}_{\text{pred}}(\theta)) - 0.1\sum_{k=1}^{57}(\theta_k - p_k)^2\Bigr),
+  \label{eq:himp_lvlP}
+\end{equation}
+yielding $\Theta_P$, which is blended with $\Theta_I$ via empirical Bayes dampening ($\gamma=0.3$):
+\begin{equation}
+  \Theta_{\text{opt}} = (1 - \gamma)\Theta_I + \gamma\Theta_P.
+  \label{eq:himp_blend}
+\end{equation}
+
+\textbf{Spectral Eigen-Deconvolution.} To suppress transitive multi-hop inflation in the symmetrized HIMP matrix $W_{\text{dense}} = Q\Lambda Q^T$, eigenvalues $\lambda \in \Lambda$ undergo hyperbolic shrinkage:
+\begin{equation}
+  \lambda'_{\text{dir}} = \frac{\tilde{\lambda}}{1 + \tilde{\lambda}}, \qquad \tilde{\lambda} = \frac{\lambda}{\max|\lambda| + \epsilon},
+  \label{eq:spectral}
+\end{equation}
+reconstructing $W_{\text{dir}} = Q\Lambda'_{\text{dir}}Q^T$ with zero diagonal and entries floored at $0$. Positive entries define edge traversal costs $C_{ij} = -\log(W_{\text{dir},ij})$.
+
+% ------------------------------------------------------------------------------
+\subsection{Pareto Subnetwork Extraction, Elastic-Net Inverse Optimization, and Uncertainty Analysis}
+% ------------------------------------------------------------------------------
+
+\textbf{Intuition.} Instead of asking ``where do known targets send their signals?'', inverse optimization asks the opposite question: \emph{``Given the $T$ most shattered downstream proteins we actually observed, what is the smallest, sparsest set of upstream switches whose disruption would explain those exact collapses?''} Using too few targets gives too little signal; using too many forces the solver to fit background noise. Sweeping $T$ against random target sets reveals an objective Occam's razor peak, and an Elastic-Net penalty forces the solution to light up only true master drivers---even when those drivers themselves show $\log_2\text{FC} \approx 0$.
+
+\textbf{Pareto Backtracking ($K=150$) and Target Sweep ($T \in [1,100]$).} For the top $T$ active proteins ranked by $\pi_i$, shortest-path trees in $C_{ij}$ are traced backward from each target $t$ to all $N=2,807$ nodes, accumulating edge traversal counts (``edge temperature''). Retaining the top $K=150$ hottest edges (the Pareto frontier established by sweeping $K \in [10, 150000]$) yields subgraph geodesic distances $D_{\text{sub}}$, which convert to a row-normalized exponential transfer matrix ($\gamma_{\text{decay}}=0.60$, diagonal zeroed):
+\begin{equation}
+\begin{aligned}
+  \bigl[T_{\text{full}}\bigr]_{ij} &= \frac{\exp(-0.60\,D_{\text{sub},ij})}{\sum_{k\neq i}\exp(-0.60\,D_{\text{sub},ik})}, \\
+  T_{\text{sub}} &= T_{\text{full}}[\mathcal{T}, :],
+\end{aligned}
+  \label{eq:transfer}
+\end{equation}
+where $\mathcal{T}$ indexes the $T$ downstream targets. To select $T$ without bias, we swept $T \in \{1,2,3,5,8,10,15,20,30,40,50,75,100\}$ against $N_{\text{null}}=50$ random degree/active-set target permutations, quantifying Explained Variance relative to the zero-perturbation baseline loss $\mathcal{L}_{\text{base}} = \sum_{i\in\mathcal{T}}\log\cosh(y_{\text{true},i})$:
+\begin{equation}
+  \text{Explained Variance} = \max\!\left(0,\; 1 - \frac{\mathcal{L}(\hat{\mathbf{x}})}{\mathcal{L}_{\text{base}}}\right).
+  \label{eq:expvar}
+\end{equation}
+
+\textbf{Elastic-Net Log-Cosh Inverse Optimizer.} Given observed downstream vector $\mathbf{y}_{\text{true}} = \mathbf{y}_{\text{obs}}[\mathcal{T}]$, L-BFGS-B solves for the unobserved upstream perturbation vector $\mathbf{x} \in [-5, 5]^N$ (with target entries fixed to $x_t = 0$ so targets cannot explain themselves) by minimizing:
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}(\mathbf{x}) &= \sum_{i \in \mathcal{T}} \log\cosh\!\Bigl((T_{\text{sub}}\mathbf{x})_i - y_{\text{true},i}\Bigr) \\
+  &\quad + \alpha \left(\rho\sum_{j=1}^{N}\sqrt{x_j^2 + \epsilon} + \frac{1-\rho}{2}\sum_{j=1}^{N}x_j^2\right),
+\end{aligned}
+  \label{eq:inv_loss}
+\end{equation}
+with $\alpha = 0.1$, L1 mixing $\rho = 0.95$ \citep{zou2005regularization}, and smoothing $\epsilon = 10^{-8}$. The Log-Cosh data term acts like squared error for small residuals and robust L1 error for extreme outliers, while the dominant L1 penalty enforces upstream sparsity.
+
+\textbf{Structural Clustering, Monte Carlo Dropout, and Causal Pseudotime.} Subnetwork architecture was evaluated by PAM K-Medoids clustering ($k \in [2,10]$) using Silhouette width, comparing empirical-plus-topological features ($\log_2\text{FC}$, Degree, Betweenness, Closeness, PageRank) against $8$ pure graph-topology metrics (adding Eigenvector Centrality, Clustering Coefficient, Coreness, and Hub Score). Structural necessity was probed via $500$-iteration $10\%$ Monte Carlo edge dropout and $500$-null hypothesis injection of unmapped shortcuts (\texttt{CLPP -> SDHA}, \texttt{CLPP -> NDUFS1}, \texttt{CLPP -> MDH2}). Chronological ordering on static proteomics is formalized via \emph{Topological Pseudotime} $\tau(v) = \min_{s\in\mathcal{S}} D_{\text{sub}}(s,v)$ over the causal mechanism tuple $\mathcal{M}^* = \langle \mathcal{S}, \mathcal{T}, \mathcal{E}_{\mathcal{M}}, \tau, \eta, p \rangle$.
+
+% ==============================================================================
+\section{Results}
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+\subsection{Proteome-Wide Mitochondrial Suppression and DE Audit Robustness}
+% ------------------------------------------------------------------------------
+
+Of $6,040$ proteins quantified in \texttt{combined\_protein.tsv}, $5,252$ ($87.0\%$) satisfied the completeness filter (Eq.~\ref{eq:filter}). \texttt{limma} empirical Bayes testing identified $185$ proteins at $\text{adj.P.Val}<0.05$ and $94$ high-magnitude effectors at $\text{adj.P.Val}<0.05 \land |\log_2\text{FC}|\ge 1.0$, displaying a striking asymmetric collapse: \textbf{86 proteins were strongly downregulated} ($\log_2\text{FC} \le -1$) versus only \textbf{8 upregulated} ($\log_2\text{FC} \ge 1$) (Figure~\ref{fig:volcano}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../../figures/legacy/de_audit/volcano_plot_DE.pdf}
+  \caption{\textbf{Asymmetric mitochondrial proteome collapse under TIC10.} Volcano plot across $5,252$ filtered proteins ($\log_2\text{FC}$ vs.\ $\text{adj.P.Val}$). Dashed lines mark $|\log_2\text{FC}|=1$ and $\text{FDR}=0.05$; $86$ of $94$ high-magnitude hits are downregulated, led by TXN2 ($\log_2\text{FC}=-4.166$), GFM2 ($-3.752$), FDX2 ($-3.274$), and ECSIT ($-2.981$).}
+  \label{fig:volcano}
+\end{figure}
+
+Ranking all $5,252$ proteins by $\pi$-score (Eq.~\ref{eq:piscore}) places mitochondrial redox, translation, iron--sulfur cluster, and Complex I assembly factors at the apex of the empirical response (Table~\ref{tab:top_de}), while canonical TIC10 targets and chaperones show negligible abundance shifts (e.g., CLPP $\log_2\text{FC}=+0.029$, $\text{FDR}=0.958$, $\pi=5.5\times 10^{-4}$; HSPA8 $+0.013$, $\text{FDR}=0.953$; MAPK1 $+0.096$, $\text{FDR}=0.618$; AKT1 $+0.385$, $\text{FDR}=0.540$).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Top 10 downstream effectors by $\pi$-score vs.\ silent canonical/upstream nodes in \texttt{DE\_analysis.csv}.}}
+  \label{tab:top_de}
+  \scriptsize
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    \textbf{Role / Rank} & \textbf{Protein} & \textbf{$\log_2\text{FC}$} & \textbf{adj.P.Val} & \textbf{$\pi$-score} \\
+    \midrule
+    Effector \#1  & TXN2    & $-4.166$ & $3.18\times 10^{-5}$ & $18.74$ \\
+    Effector \#2  & GFM2    & $-3.752$ & $4.36\times 10^{-5}$ & $16.36$ \\
+    Effector \#3  & FDX2    & $-3.274$ & $1.74\times 10^{-5}$ & $15.58$ \\
+    Effector \#4  & ECSIT   & $-2.981$ & $3.42\times 10^{-5}$ & $13.31$ \\
+    Effector \#5  & COQ8B   & $-3.384$ & $3.01\times 10^{-4}$ & $11.91$ \\
+    Effector \#6  & ALDH1L2 & $-2.272$ & $1.52\times 10^{-5}$ & $10.94$ \\
+    Effector \#7  & GRPEL1  & $-2.211$ & $1.74\times 10^{-5}$ & $10.52$ \\
+    Effector \#8  & MRPL12  & $-2.275$ & $6.83\times 10^{-5}$ & $9.48$ \\
+    Effector \#9  & HDHD5   & $-2.067$ & $2.71\times 10^{-5}$ & $9.44$ \\
+    Effector \#10 & CPS1    & $-2.283$ & $2.57\times 10^{-4}$ & $8.20$ \\
+    \midrule
+    Target Paradox & CLPP   & $+0.029$ & $0.958$ & $0.0005$ \\
+    Target Paradox & HSPA8  & $+0.013$ & $0.953$ & $0.0003$ \\
+    Target Paradox & MAPK1  & $+0.096$ & $0.618$ & $0.020$ \\
+    Target Paradox & AKT1   & $+0.385$ & $0.540$ & $0.103$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The four-pipeline imputation audit confirmed that this proteome-wide signal is highly robust to missing-data handling (Table~\ref{tab:audit}). Across all $5,252$ proteins, MinProb and NA-aware \texttt{limma} yielded $181$ and $183$ significant hits ($\text{FDR}<0.05$), respectively, with $177/181$ ($97.8\%$) MinProb hits independently confirmed without imputation (mean NAs $=0.079$, mean $|\log_2\text{FC}|=1.119$) and strong overall effect-size concordance (Spearman $r=0.9404$; Figure~\ref{fig:audit}A). Inflation factors ($\lambda = 1.574$--$1.598$) were virtually identical across all four methods, confirming genuine proteome-wide biological signal rather than imputation artifact (Figure~\ref{fig:audit}B). Only $4$ MinProb-only hits ($2.2\%$) were flagged: \texttt{NDUFB7} ($\log_2\text{FC}=-2.016$ vs.\ $-1.347$, $\text{FDR}=0.0274$ vs.\ $0.0607$, $2$ Treatment NAs), \texttt{MRPL14} ($-1.405$ vs.\ $-1.234$, $\text{FDR}=0.0449$ vs.\ $0.0788$, $1$ Treatment NA), \texttt{TRMT5} ($+1.765$ vs.\ $+1.700$, $\text{FDR}=0.0489$ vs.\ $0.1739$, $2$ Control NAs), and \texttt{MAP4K4} ($+0.392$, $\text{FDR}=0.0490$ vs.\ $0.0510$, $0$ NAs).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Four-pipeline differential expression audit across $5,252$ proteins (\texttt{audit\_lambda\_summary.csv}).}}
+  \label{tab:audit}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Pipeline} & \textbf{$P{<}.05$} & \textbf{FDR ${<}.05$} & \textbf{$\lambda$} & \textbf{NA-Aware Overlap} \\
+    \midrule
+    MinProb  & 653 & 181 & 1.5735 & 177/181 (97.8\%) \\
+    NA-Aware & 670 & 183 & 1.5786 & 183/183 (100\%) \\
+    QRILC    & 634 & 167 & 1.5975 & --- \\
+    KNN      & 671 & 185 & 1.5753 & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/de_audit/4_pipeline_concordance_volcano.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/de_audit/5_minprob_artifact_analysis.png}
+  \end{minipage}
+  \caption{\textbf{Imputation sensitivity audit.} \textbf{(A)} Fold-change concordance between MinProb and NA-aware \texttt{limma} across $5,252$ proteins (Spearman $r=0.9404$); dispersion occurs primarily when $\text{NA}\ge 1$. \textbf{(B)} Proportion of MinProb significant hits stratified by missingness count ($0, 1, 2$ NAs), illustrating stable $\sim 3\%$ overall hit rates across missingness strata while isolating $4$ imputation-sensitive calls.}
+  \label{fig:audit}
+\end{figure*}
+
+% ------------------------------------------------------------------------------
+\subsection{Pathway Collapse, Leading-Edge Stability, and Feature Selection}
+% ------------------------------------------------------------------------------
+
+ORA over the $94$ significant DE proteins against the $5,242$-gene mapped Entrez background localized the response to mitochondrial gene expression, mitochondrial translation, electron transport chain, and proton-motive-force-driven ATP synthesis (mean $\log_2\text{FC} \approx -1.375$ to $-1.475$; Figure~\ref{fig:enrichment}A). Continuous GSEA identified $104$ significantly enriched GO Biological Process terms covering $2,833$ unique proteins ($15,556$ pathway--protein pairs in \texttt{lesi\_df.rds}), dominated by strongly negative normalized enrichment scores ($\text{NES} \approx -2.57$ to $-2.76$) in mitochondrial translation, oxidative phosphorylation, and energy derivation (Figure~\ref{fig:enrichment}B).
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/enrichment/ORA_GO.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/enrichment/GSEA_GO.pdf}
+  \end{minipage}
+  \caption{\textbf{Functional pathway collapse under TIC10.} \textbf{(A)} Over-Representation Analysis (ORA) of the $94$ significant proteins ($\text{FDR}<0.05$, $|\log_2\text{FC}|\ge 1$) against the $5,242$-gene universe. \textbf{(B)} Continuous GSEA showing severe negative enrichment ($\text{NES} < -2.55$) across oxidative phosphorylation and mitochondrial translation.}
+  \label{fig:enrichment}
+\end{figure*}
+
+Across the $15,556$ GSEA entries, $B=1,000$ parametric noise-injection bootstrap iterations classified $3,412$ entries ($21.9\%$) as robust \texttt{core\_driver} members ($S_{\text{lesi}}\ge 0.80$), $1,395$ ($9.0\%$) as \texttt{context\_dependent}, and $10,749$ ($69.1\%$) as \texttt{border\_rider}. Ranking pathways by $\mathrm{ES}=\overline{S_{\text{lesi}}}\cdot\overline{|\log_2\text{FC}|}$ placed \emph{mitochondrial electron transport, NADH to ubiquinone} at Rank \#1 ($\mathrm{ES}=0.88$; Figure~\ref{fig:rank01}), followed by \emph{proton motive force-driven mitochondrial ATP synthesis} ($\mathrm{ES}=0.74$), \emph{aerobic electron transport chain} ($\mathrm{ES}=0.71$), \emph{mitochondrial translation}, and \emph{NADH dehydrogenase complex assembly} ($\mathrm{ES}=0.69$). The union of the top $10$ pathways yielded $194$ sink genes (\texttt{top10\_pathway\_genes.txt}). Multivariable \texttt{Boruta} selection independently confirmed $34$ discriminatory proteins led by \texttt{MRPL13} ($\text{medianImp}=0.1116$), \texttt{DGLUCY} ($0.1098$), \texttt{GFPT1} ($0.1096$), \texttt{PDGFRA} ($0.1096$), and \texttt{COX7A2} ($0.1090$). (Per-iteration outputs from the \texttt{DAG.R} manifold and inner CV/calibration metrics from \texttt{feature\_selection.R} are computed in memory and not persisted to disk; see Discussion.)
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../../figures/legacy/enrichment/rank_01_mitochondrial_electron_transport__NADH_to_ubiquinone.pdf}
+  \caption{\textbf{Protein-level stability in Rank \#1 pathway ($\text{ES}=0.88$).} Members of \emph{mitochondrial electron transport, NADH to ubiquinone} plotted by $\log_2\text{FC} \pm \mathrm{SE}$ and colored by bootstrap Leading-Edge Stability Index $S_{\text{lesi}}$. Complex I subunits (\texttt{NDUFA2}, \texttt{NDUFB7}, \texttt{NDUFS6/4/1/8/3}) exhibit near-unity stability ($S_{\text{lesi}}\approx 1.0$).}
+  \label{fig:rank01}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{Forward Diffusion Ceiling and Empirical Proof of the Target Paradox}
+% ------------------------------------------------------------------------------
+
+Projecting DE profiles onto the $2,807$-protein, $109,584$-edge STRING v12.0 network ($76,826$ inter-pathway and $32,758$ intra-pathway edges) revealed the strict empirical limits of forward propagation (Table~\ref{tab:forward_benchmarks}). At baseline $\alpha=0.7$, steady-state linear diffusion achieved $10$-fold CV Pearson $r=0.473$ ($R^2=0.224$) and strict LOOCV $r=0.477$ ($\rho=0.222$). Optimizing $\alpha \in [0.30, 0.3171]$ raised LOOCV to $r=0.4972$ ($\rho=0.2579$--$0.2583$; Figure~\ref{fig:forward_loocv}A), while KEGG directional weighting ($\Theta_{BA}=0.1$) yielded virtually identical performance ($r=0.497$, $\rho=0.256$). Even HIMP's two-scale rewiring of the $57$ bipartite bridges saturated at $r=0.4983$ ($\rho=0.2582$; Figure~\ref{fig:forward_loocv}B).
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/inverse_network/loocv_alpha_only.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/inverse_network/himp_loocv.pdf}
+  \end{minipage}
+  \caption{\textbf{Empirical ceiling of forward network diffusion.} \textbf{(A)} Baseline linear diffusion LOOCV at optimal $\alpha=0.3171$ ($r=0.4972$, $\rho=0.2579$). \textbf{(B)} HIMP two-scale bridge-optimized LOOCV ($r=0.4983$, $\rho=0.2582$). Both forward models leave the strongest effectors (e.g., \texttt{GFM2} at $\log_2\text{FC}=-3.752$) severely under-predicted around $-0.24$.}
+  \label{fig:forward_loocv}
+\end{figure*}
+
+Diagnostic stratification exposes why forward models stall. Globally, calibrated linear diffusion attains $\text{RMSE}=0.4104$ ($\text{NRMSE}=7.47\%$ over $\log_2\text{FC}$ range $5.49$), yet per-node NRMSE rises linearly with effector extremity to $>60\%$ at \texttt{GFM2} and \texttt{FDX2} (Figure~\ref{fig:ceiling}A). Under bridge-node-only LOOCV and sink-masking evaluation, correlation collapses to $r=0.0313$ and $r=0.0395$, respectively (Table~\ref{tab:forward_benchmarks}). Replacing linear diffusion with non-linear GraphSAGE + OmniPath + $64$D Laplacian eigenmaps yielded global OOB $\text{NRMSE}=6.28\%$ over $\log_2\text{FC}$ range $6.7086$ after linear calibration (\texttt{lm(Observed \textasciitilde{} Predicted - 1)}), but with a negative $-7.4\times$ calibration slope reflecting inverted/anti-correlated raw OOB predictions prior to rescaling, while exhibiting higher per-node NRMSE than linear diffusion across the fold-change range and reproducing the identical V-shaped error explosion at extreme effectors (Figure~\ref{fig:ceiling}B), while APPNP+DoRothEA, GAT, Louvain-partitioned diffusion, two-stage hierarchical diffusion, and HBO all encountered the same structural barrier: silent upstream drivers ($\log_2\text{FC} \approx 0$) cannot inject amplitude into a forward propagator.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Forward network benchmark summary across linear, rewired, and masked regimes.}}
+  \label{tab:forward_benchmarks}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    \textbf{Model / Regime} & \textbf{Parameters} & \textbf{Pearson $r$} & \textbf{Spearman $\rho$} \\
+    \midrule
+    Linear (10-Fold CV)    & $\alpha=0.7$           & $0.473$  & --- \\
+    Linear (LOOCV)         & $\alpha=0.7$           & $0.477$  & $0.222$ \\
+    Linear (Opt.\ $\alpha$)& $\alpha=0.3171$        & $0.4972$ & $0.2579$ \\
+    KEGG-Directed          & $\Theta_{BA}=0.1$      & $0.497$  & $0.256$ \\
+    HIMP (L-BFGS-B/CMA)    & $\alpha=.315,\gamma=.3$& $0.4983$ & $0.2582$ \\
+    Bridge-Only LOOCV      & Directed               & $0.0313$ & $0.1463$ \\
+    Sink-Masking LOOCV     & $P_B$ effectors        & $0.0395$ & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/benchmarks/calibrated_nrmse_gam.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/benchmarks/model_comparison_gam.png}
+  \end{minipage}
+  \caption{\textbf{Breakdown of forward models at extreme effectors.} \textbf{(A)} Per-node NRMSE of calibrated linear diffusion ($\text{global NRMSE}=7.47\%$) climbs past $60\%$ for the most downregulated targets. \textbf{(B)} GAM error curves comparing Linear Diffusion vs.\ GraphSAGE + OmniPath show the exact same V-shaped error explosion.}
+  \label{fig:ceiling}
+\end{figure*}
+
+% ------------------------------------------------------------------------------
+\subsection{S.P.I.N.E.\ Systemic Bottlenecks and Drug-Induced Edge Rewiring}
+% ------------------------------------------------------------------------------
+
+Evaluating Taylor Deformation Flux ($S_{ij}$, Eq.~\ref{eq:flux}) across all $109,584$ edges isolated a concentrated systemic bottleneck centered on the mitochondrial translation elongation factor \texttt{GFM2} (Figure~\ref{fig:spine_flux}). All top $10$ edges by $S_{ij}$ ($9.005$--$9.826$) linked mitoribosomal or translation factors directly to \texttt{GFM2}, led by \texttt{MRPL53--GFM2} ($S_{ij}=9.826$), \texttt{GUF1--GFM2} ($9.699$), \texttt{MRPL52--GFM2} ($9.539$), \texttt{MRPL24--GFM2}, \texttt{MRPL55--GFM2}, and \texttt{TACO1--GFM2}. Recursive partitioning (\texttt{rpart}) on the $10$ ablated high-severity edges split systemic collapse $\Delta E$ at $|W_{AB}| \ge 7.3$ ($\text{mean }\Delta E=-1.7\times 10^{-5}$ vs.\ $-7.8\times 10^{-6}$).
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/spine/spine_continuous_space.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/spine/spine_systemic_hub_network.png}
+  \end{minipage}
+  \caption{\textbf{S.P.I.N.E.\ deformation flux and the GFM2 translation hub.} \textbf{(A)} 2D edge state space mapping $|W_{AB}|$ vs.\ STRING prior $p_{ij}$, colored by Systemic Importance $S_{ij}$. \textbf{(B)} Top $25$ edges by $S_{ij}$ form a star-like collapse hub centered on \texttt{GFM2} ($\log_2\text{FC}=-3.752$) and mitoribosomal partners.}
+  \label{fig:spine_flux}
+\end{figure*}
+
+Applying PyTorch autograd L-BFGS-B rewiring across all $962$ edges incident to the $8$ TIC10 targets identified \textbf{245 significantly rewired edges} ($|\Delta p_{ij}| \ge 0.30$): \textbf{133 Suppressed}, \textbf{112 Induced}, and $717$ Stable (Table~\ref{tab:rewiring}). Strikingly, the strongest suppressed interactions decoupled \texttt{CLPP} from its native cochaperone \texttt{CLPX} ($\Delta p = -0.999$) and mitochondrial quality-control partners \texttt{GRPEL1} ($-0.924$), \texttt{SDHB} ($-0.837$), \texttt{TUFM} ($-0.811$), and \texttt{HSPD1} ($-0.800$), whereas top induced couplings linked \texttt{CLPP} and \texttt{AKT1} to Complex I assembly (\texttt{CLPP--NDUFAF4}, $+0.600$; \texttt{NDUFAF7--CLPP}, $+0.594$), apoptosis/lipid signaling (\texttt{ENDOG--AKT1}, $+0.600$; \texttt{SPTLC2--AKT1}, $+0.593$), and one-carbon metabolism (\texttt{CLPP--MAT2A}, $+0.597$). Independently, HIMP Level I/P optimization pruned all $57$ severe bipartite bridges to $\theta_{ij}=0.01$---selectively severing \texttt{CLPP--SDHB}, \texttt{CLPP--NDUFS8}, \texttt{CLPP--TUFM}, \texttt{CLPP--LARS2}, and \texttt{CLPP--SDHA} relative to static STRING priors (Figure~\ref{fig:himp_sweep}A).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Top TIC10-rewired target edges from PyTorch L-BFGS-B (\texttt{tic10\_rewiring\_results\_gpu.csv}, $962$ total).}}
+  \label{tab:rewiring}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    \textbf{Status} & \textbf{Interaction} & \textbf{Prior $p_{ij}$} & \textbf{Opt.\ $p_{ij}$} & \textbf{$\Delta p_{ij}$} \\
+    \midrule
+    Suppr.\ (133) & CLPP--CLPX    & 0.999 & 0.000 & $-0.999$ \\
+    Suppr.        & CLPP--GRPEL1  & 0.924 & 0.000 & $-0.924$ \\
+    Suppr.        & CLPP--SDHB    & 0.837 & 0.000 & $-0.837$ \\
+    Suppr.        & CLPP--TUFM    & 0.811 & 0.000 & $-0.811$ \\
+    Suppr.        & CLPP--HSPD1   & 0.921 & 0.121 & $-0.800$ \\
+    \midrule
+    Induc.\ (112) & CLPP--NDUFAF4 & 0.400 & 1.000 & $+0.600$ \\
+    Induc.        & ENDOG--AKT1   & 0.400 & 1.000 & $+0.600$ \\
+    Induc.        & CLPP--MAT2A   & 0.403 & 1.000 & $+0.597$ \\
+    Induc.        & NDUFAF7--CLPP & 0.406 & 1.000 & $+0.594$ \\
+    Induc.        & SPTLC2--AKT1  & 0.407 & 1.000 & $+0.593$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[c]{0.50\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/inverse_network/himp_rewiring.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=7.5cm,keepaspectratio]{../../figures/legacy/inverse_network/target_sweep_optimality.png}
+  \end{minipage}
+  \caption{\textbf{HIMP dynamic pruning and Occam's razor target sweep.} \textbf{(A)} Optimized HIMP bridge weights $\theta_{ij}$ vs.\ baseline STRING priors $p_{ij}$ across $109,584$ edges: all $57$ high-severity bipartite bridges (including \texttt{CLPP--SDHB}, \texttt{CLPP--NDUFS8}, \texttt{CLPP--TUFM}, \texttt{CLPP--LARS2}, and \texttt{CLPP--SDHA}) are pruned from $p_{ij}\in[0.4,0.84]$ down to $\theta_{ij}=0.01$. \textbf{(B)} Inverse loss (top), active upstream complexity (middle), and permutation $p$-value (bottom, $N_{\text{null}}=50$) across $T\in[1,100]$: significance crosses $p=0.02$ at $T\ge 8$ and peaks in Explained Variance ($65.58\%$) at $T=20$.}
+  \label{fig:himp_sweep}
+\end{figure*}
+
+% ------------------------------------------------------------------------------
+\subsection{Pareto-Optimal Inverse Extraction and Upstream Driver Recovery}
+% ------------------------------------------------------------------------------
+
+Tracing shortest paths backward through the spectrally deconvolved HIMP cost matrix ($C_{ij} = -\log W_{\text{dir},ij}$) and sweeping subgraph complexity $K \in [10, 150000]$ established $K=150$ edges as the Pareto knee balancing inverse loss against upstream sparsity. Holding $K=150$ fixed and sweeping target count $T \in [1,100]$ against $N_{\text{null}}=50$ random target permutations revealed a sharp phase transition (Table~\ref{tab:tsweep}, Figure~\ref{fig:himp_sweep}B). For $T \le 5$, the L1-penalized inverse model allocated zero active upstream sources ($\text{Complexity}=0$, Explained Variance $<0.01\%$, $p \in [0.06, 0.14]$). At $T=8$, Explained Variance jumped to $37.99\%$ ($p=0.02$), rose through $T=10$ ($46.00\%$) and $T=15$ ($61.92\%$), and reached a \textbf{global maximum at $T=20$ with $65.58\%$ Explained Variance} ($\mathcal{L}=10.1345$ vs.\ $\mathcal{L}_{\text{base}}=29.4446$, $\text{Complexity}=50$, $p=0.02$). Beyond $T=20$, Explained Variance declined overall ($63.69\%$ at $T=30$, $64.55\%$ at $T=40$, $62.22\%$ at $T=50$, $53.46\%$ at $T=75$, $44.67\%$ at $T=100$) as peripheral noise diluted the coherent cascade.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Target-count sweep ($T \in [1,100]$, $K=150$ edges, $N_{\text{null}}=50$; \texttt{target\_sweep\_results.csv}).}}
+  \label{tab:tsweep}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}rrrrrr@{}}
+    \toprule
+    \textbf{$T$} & \textbf{Loss} & \textbf{Base Loss} & \textbf{Expl.\ Var.\ (\%)} & \textbf{Complexity} & \textbf{$p$-val} \\
+    \midrule
+    1   & 3.0596  & 3.0596  & 0.00  & 0  & 0.06 \\
+    2   & 5.6419  & 5.6419  & 0.00  & 0  & 0.14 \\
+    3   & 7.9318  & 7.9319  & 0.00  & 0  & 0.08 \\
+    5   & 11.0511 & 11.0511 & 0.00  & 0  & 0.12 \\
+    8   & 9.6937  & 15.6332 & 37.99 & 26 & 0.02 \\
+    10  & 9.7472  & 18.0514 & 46.00 & 34 & 0.02 \\
+    15  & 9.0356  & 23.7247 & 61.92 & 33 & 0.02 \\
+    \textbf{20} & \textbf{10.1345} & \textbf{29.4446} & \textbf{65.58} & \textbf{50} & \textbf{0.02} \\
+    30  & 13.7986 & 38.0023 & 63.69 & 37 & 0.02 \\
+    40  & 16.7538 & 47.2557 & 64.55 & 33 & 0.02 \\
+    50  & 20.8856 & 55.2773 & 62.22 & 38 & 0.02 \\
+    75  & 32.4967 & 69.8275 & 53.46 & 39 & 0.02 \\
+    100 & 44.9141 & 81.1756 & 44.67 & 35 & 0.02 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Figure 8B displays the target sweep optimality curve
+
+Solving the Elastic-Net Log-Cosh inverse problem (Eq.~\ref{eq:inv_loss}) at $T=10$ recovered saturated negative upstream drivers (\texttt{NPM1}, \texttt{GART}, \texttt{SDHA}, \texttt{RPL23A}, \texttt{EEF2}, \texttt{MRPL2}, \texttt{HSPA9} at $x=-5.000$; followed by \texttt{NDUFS8} $-4.711$, \texttt{ITGB1} $-4.543$, \texttt{GLUL} $-4.271$, \texttt{GMPS} $-4.206$, \texttt{ISY1} $-3.725$, \texttt{PDK3} $-3.642$, \texttt{HADHB} $-3.295$, \texttt{HSPA8} $-3.130$; Figure~\ref{fig:inverse_sub}A). At the global optimum $T=20$, the extracted causal subnetwork comprised \textbf{72 nodes} ($42$ negative sources, $20$ targets, $10$ mediators) and \textbf{75 edges} (Figure~\ref{fig:inverse_sub}B). Crucially, among the top inferred negative upstream initiators were both depleted bioenergetic hubs and \emph{abundance-silent} master regulators: \texttt{SDHA} ($x=-5.000$, $\log_2\text{FC}=-1.271$), \texttt{HSPA9} ($-4.780$, $\log_2\text{FC}=-0.329$), \texttt{HSPA8} ($-4.676$, $\log_2\text{FC}=+0.013$), \texttt{HSP90AA1} ($-4.093$, $\log_2\text{FC}=+0.114$), \texttt{MRPL2} ($-4.071$), \texttt{SRSF1} ($-4.028$), \texttt{NDUFB8} ($-3.841$), \texttt{RPL23A} ($-3.763$), \texttt{ITGB1} ($-3.332$), \texttt{NPM1} ($-3.169$), \texttt{ISY1} ($-3.033$), \texttt{TARDBP} ($-2.562$), and \textbf{\texttt{CLPP} ($x=-2.562$, $\log_2\text{FC}=+0.029$)}.
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[t]{0.44\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/inverse_network/inverse_targets.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../../figures/legacy/inverse_network/tic10_t20_ggraph_logfc.pdf}
+  \end{minipage}
+  \caption{\textbf{Inverse recovery of silent and active upstream drivers.} \textbf{(A)} Top suppressed upstream drivers recovered at $T=10$ (\texttt{SDHA}, \texttt{RPL23A}, \texttt{NPM1}, \texttt{MRPL2}, \texttt{HSPA9}, \texttt{GART}, \texttt{EEF2} at $-5.000$). \textbf{(B)} Optimal $T=20$ causal subnetwork ($72$ nodes, $75$ edges) colored by empirical $\log_2\text{FC}$, demonstrating how abundance-silent sources (\texttt{CLPP}, \texttt{HSPA8}, \texttt{HSP90AA1}, gray) bridge directly into deeply collapsed OXPHOS and mitoribosomal sinks (blue).}
+  \label{fig:inverse_sub}
+\end{figure*}
+
+As documented in \texttt{docs/methods.tex}, PAM K-Medoids clustering on the $T=20$ subnetwork independently corroborated the Target Paradox: including empirical $\log_2\text{FC}$ alongside graph centrality optimized Silhouette width at $K=2$ (cleanly separating Downstream Targets from Upstream Drivers), whereas removing $\log_2\text{FC}$ to cluster purely on $8$ graph-topology metrics fractured the network into $K=8$ structural neighborhoods (leaves, transit highways, and ribosomal cliques). Furthermore, $500$-iteration $10\%$ Monte Carlo edge dropout and $500$-null hypothesis injection (\texttt{CLPP -> SDHA}, \texttt{CLPP -> NDUFS1}, \texttt{CLPP -> MDH2}) are reported in \texttt{docs/methods.tex} to raise Explained Variance to $\eta=67.69\%$ ($p<0.02$).
+
+\FloatBarrier
+% ==============================================================================
+\section{Discussion}
+% ==============================================================================
+
+\subsection{Mechanistic Biology of TIC10/ONC201}
+Synthesizing all four analytical layers yields a coherent, multi-scale mechanistic portrait of TIC10 action. Downstream, TIC10 triggers a profound, asymmetric mitochondrial collapse: $86$ of $94$ high-magnitude DE hits are downregulated, concentrating in Complex I (\texttt{NDUFS1/3/4/6/7/8}, \texttt{NDUFA2/12}, \texttt{NDUFB7/8}, \texttt{ECSIT}), Complex II (\texttt{SDHA}, \texttt{SDHB}), iron--sulfur and redox homeostasis (\texttt{TXN2}, \texttt{FDX2}), and the mitochondrial translation apparatus (\texttt{GFM2}, \texttt{MRPL12/24/40/52/53}, \texttt{GUF1}, \texttt{TACO1}). S.P.I.N.E.\ deformation flux identifies \texttt{GFM2} as the primary systemic collapse hub, while autograd rewiring shows \texttt{CLPP} violently decoupling from its ATPase partner \texttt{CLPX} ($\Delta p = -0.999$), \texttt{GRPEL1} ($-0.924$), and \texttt{SDHB} ($-0.837$) while forming new functional associations with Complex I assembly factors (\texttt{NDUFAF4/7}) and \texttt{MAT2A}.
+
+Crucially, inverse optimization over the $T=20$ Pareto subnetwork connects these collapsed effectors back to the exact biological switches predicted by TIC10 pharmacology \citep{ishizawa2019mitochondrial,allen2013dual}: \texttt{CLPP} ($x=-2.562$), the mitochondrial and cytosolic heat-shock folding machinery (\texttt{HSPA9} $-4.780$, \texttt{HSPA8} $-4.676$, \texttt{HSP90AA1} $-4.093$), Complex II (\texttt{SDHA} $-5.000$), mitoribosomal core (\texttt{MRPL2} $-4.071$), and nucleolar/purine-synthesis regulators (\texttt{NPM1}, \texttt{GART}). Because \texttt{CLPP}, \texttt{HSPA8}, and \texttt{HSP90AA1} act catalytically or allosterically without changing total protein copy number, univariate statistics and forward propagators miss them; inverse optimization recovers them purely from the network geometry of their downstream consequences.
+
+\subsection{Why Inverse Deconvolution Outperforms Forward GNNs and GAMs}
+A striking empirical finding of our benchmark suite is that replacing linear diffusion with deep Graph Neural Networks (GraphSAGE, APPNP, GAT), Louvain-partitioned diffusion, or Hierarchical Bayesian Optimization does not fix forward failure at extreme effectors (Figure~\ref{fig:ceiling}). The reason is structural rather than algorithmic: any forward mapping $\hat{\mathbf{y}} = f_{\theta}(\mathbf{y}_{\text{obs}}, \mathcal{G})$ that relies on observed abundance at upstream nodes inherits $\mathbf{y}_{\text{obs}}[\text{driver}] \approx 0$. Without an explicit latent state vector $\mathbf{x}$ freed from observed driver abundance---constrained by L1 sparsity and denoised by spectral eigen-filtering---expressive neural models simply memorize local neighborhood averages and overfit sparse labels. Inverting the problem into Eq.~\eqref{eq:inv_loss} resolves the Target Paradox by treating upstream perturbation $\mathbf{x}$ as an unobserved latent cause inferred from its downstream footprint.
+
+\subsection{Open-Science Architecture and Methodological Caveats}
+All raw data, processed tables, frozen analytical scripts, figures, documentation, and the interactive Shiny pathway explorer (\texttt{src/app/app.R}) are structured under an open-science hierarchy separating raw data, processed/interim artifacts, modular source pipelines, manuscript deliverables, and archived presentations. To uphold strict scientific transparency, several exact limitations and provenance caveats must be noted:
+\begin{enumerate}
+  \item \textbf{Sample Size and Static Snapshot:} The dataset comprises $n=5$ biological replicates per arm at a single endpoint. Consequently, temporal ordering ($\tau(v)$) reflects topological pseudotime across $C_{ij}$ rather than physical time-course measurements.
+  \item \textbf{Stochasticity in MinProb Imputation:} \texttt{DE\_analysis.R} invokes \texttt{MinProb} without an explicit \texttt{set.seed()}, causing minor run-to-run variation in borderline FDR calls ($185$ hits in \texttt{DE\_analysis.csv} vs.\ $181$ in the subsequent \texttt{DE\_audit\_diagnostics.R} run and $141$ in \texttt{DE\_results\_FINAL.csv}). Our four-pipeline audit mitigates this by flagging the $4$ imputation-sensitive proteins (\texttt{NDUFB7}, \texttt{MRPL14}, \texttt{TRMT5}, \texttt{MAP4K4}).
+  \item \textbf{Unpersisted Intermediate Outputs:} Several exploratory scripts compute summaries in memory or write plots without persisting intermediate CSV/RDS tables on disk---specifically PCoA variance and edge lists in \texttt{DAG.R}, inner CV AUC/Brier/Platt curves in \texttt{feature\_selection.R}, intermediate \texttt{spine\_edges\_ablated.rds} and \texttt{spine\_bootstrap\_results.rds} (though the $10$-edge $\Delta E$ ablation and \texttt{rpart} split are preserved in \texttt{spine\_edges\_partitioned.csv}), and the tabular Silhouette ($K=2$ vs.\ $K=8$) and Monte Carlo dropout/hypothesis-injection CSVs (whose $\eta=67.69\%$ summary is cited directly from \texttt{docs/methods.tex}).
+\end{enumerate}
+
+% ==============================================================================
+\section{Conclusion}
+% ==============================================================================
+
+We have presented and validated an end-to-end mathematical and computational framework that bridges standard differential proteomics and causal mechanism reconstruction. By pairing an audited \texttt{limma} differential expression workflow and bootstrap Leading-Edge Stability Index ($S_{\text{lesi}}$) with S.P.I.N.E.\ Taylor deformation flux, PyTorch autograd edge rewiring, HIMP two-scale bridge deconvolution, and Pareto-optimal Elastic-Net Log-Cosh inverse optimization ($T=20$, $K=150$, $65.58\%$ explained variance, $p=0.02$), our pipeline recovers abundance-silent master regulators---most notably \texttt{CLPP}, \texttt{HSPA8}, and \texttt{HSP90AA1}---alongside \texttt{SDHA} and \texttt{MRPL2} directly from static proteomics. Beyond resolving the Target Paradox for TIC10/ONC201, the accompanying open-science archive and interactive Shiny explorer establish a transparent, auditable template for network-level drug target deconvolution.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

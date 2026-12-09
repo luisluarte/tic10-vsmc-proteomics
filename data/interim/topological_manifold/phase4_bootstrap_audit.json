@@ -1,0 +1,339 @@
+{
+  "apriori_loco_rna_winner": "STATE_OT",
+  "loco_rna_mean_metrics_by_generator": [
+    {
+      "generator": "Causal_ChemCPA",
+      "all_genes_pearson_r": 0.24648122169671877,
+      "all_genes_spearman_rho": 0.24335520368635488,
+      "top100_de_pearson_r": 0.33128518464833145,
+      "top100_de_sign_accuracy": 0.686
+    },
+    {
+      "generator": "STATE_OT_scGPT_DoRothEA",
+      "all_genes_pearson_r": 0.2604273574679571,
+      "all_genes_spearman_rho": 0.2625445290615437,
+      "top100_de_pearson_r": 0.32544346788904893,
+      "top100_de_sign_accuracy": 0.708
+    },
+    {
+      "generator": "scGPT_human_Adapter",
+      "all_genes_pearson_r": 0.24129538680409782,
+      "all_genes_spearman_rho": 0.23622955294694145,
+      "top100_de_pearson_r": 0.3129643291918539,
+      "top100_de_sign_accuracy": 0.6679999999999999
+    },
+    {
+      "generator": "scGPT_human_ZeroShot_FlagCLPP",
+      "all_genes_pearson_r": -0.0912148257843582,
+      "all_genes_spearman_rho": -0.07376913892211848,
+      "top100_de_pearson_r": -0.2124571984468105,
+      "top100_de_sign_accuracy": 0.404
+    }
+  ],
+  "selected_combined_model": "TCM_Opt2_Simplex_SoftEnv_g0.10_STATE_OT",
+  "envelope_top_predictions": {
+    "scGPT_human": {
+      "mean_abs_predicted_rna_log2fc": 0.17739,
+      "max_up_predicted_rna_log2fc": 0.8239,
+      "max_down_predicted_rna_log2fc": -1.06372,
+      "median_envelope_sigma": 0.05574,
+      "top_induced_vsmc_rna": [
+        {
+          "gene": "SESN2",
+          "pred_log2fc": 0.8239
+        },
+        {
+          "gene": "RSL24D1",
+          "pred_log2fc": 0.7635
+        },
+        {
+          "gene": "SARS1",
+          "pred_log2fc": 0.6468
+        },
+        {
+          "gene": "SEL1L",
+          "pred_log2fc": 0.6114
+        },
+        {
+          "gene": "EIF2A",
+          "pred_log2fc": 0.6
+        },
+        {
+          "gene": "ZFAND1",
+          "pred_log2fc": 0.5534
+        },
+        {
+          "gene": "CAMLG",
+          "pred_log2fc": 0.5427
+        },
+        {
+          "gene": "RACK1",
+          "pred_log2fc": 0.5296
+        }
+      ],
+      "top_repressed_vsmc_rna": [
+        {
+          "gene": "PCNA",
+          "pred_log2fc": -1.0637
+        },
+        {
+          "gene": "TYMS",
+          "pred_log2fc": -0.9624
+        },
+        {
+          "gene": "DUT",
+          "pred_log2fc": -0.9484
+        },
+        {
+          "gene": "MCM3",
+          "pred_log2fc": -0.8745
+        },
+        {
+          "gene": "DNMT1",
+          "pred_log2fc": -0.8549
+        },
+        {
+          "gene": "ACAT2",
+          "pred_log2fc": -0.8313
+        },
+        {
+          "gene": "FUS",
+          "pred_log2fc": -0.8151
+        },
+        {
+          "gene": "NES",
+          "pred_log2fc": -0.8096
+        }
+      ]
+    },
+    "Causal_ChemCPA": {
+      "mean_abs_predicted_rna_log2fc": 0.17428,
+      "max_up_predicted_rna_log2fc": 1.08526,
+      "max_down_predicted_rna_log2fc": -0.9677,
+      "median_envelope_sigma": 0.03639,
+      "top_induced_vsmc_rna": [
+        {
+          "gene": "SESN2",
+          "pred_log2fc": 1.0853
+        },
+        {
+          "gene": "WIPI1",
+          "pred_log2fc": 0.9716
+        },
+        {
+          "gene": "CTH",
+          "pred_log2fc": 0.7858
+        },
+        {
+          "gene": "GPCPD1",
+          "pred_log2fc": 0.6517
+        },
+        {
+          "gene": "SLC1A5",
+          "pred_log2fc": 0.6252
+        },
+        {
+          "gene": "NAMPT",
+          "pred_log2fc": 0.6075
+        },
+        {
+          "gene": "SPIRE1",
+          "pred_log2fc": 0.5343
+        },
+        {
+          "gene": "IGF2BP2",
+          "pred_log2fc": 0.5152
+        }
+      ],
+      "top_repressed_vsmc_rna": [
+        {
+          "gene": "PCNA",
+          "pred_log2fc": -0.9677
+        },
+        {
+          "gene": "NES",
+          "pred_log2fc": -0.9513
+        },
+        {
+          "gene": "DHFR",
+          "pred_log2fc": -0.9399
+        },
+        {
+          "gene": "MCM3",
+          "pred_log2fc": -0.9147
+        },
+        {
+          "gene": "ATP1A1",
+          "pred_log2fc": -0.9146
+        },
+        {
+          "gene": "HSPA2",
+          "pred_log2fc": -0.8599
+        },
+        {
+          "gene": "MCM6",
+          "pred_log2fc": -0.8305
+        },
+        {
+          "gene": "ACAT2",
+          "pred_log2fc": -0.8014
+        }
+      ]
+    },
+    "STATE_OT": {
+      "mean_abs_predicted_rna_log2fc": 0.23076,
+      "max_up_predicted_rna_log2fc": 1.64276,
+      "max_down_predicted_rna_log2fc": -1.56307,
+      "median_envelope_sigma": 0.05931,
+      "top_induced_vsmc_rna": [
+        {
+          "gene": "SESN2",
+          "pred_log2fc": 1.6428
+        },
+        {
+          "gene": "SLC1A5",
+          "pred_log2fc": 1.2779
+        },
+        {
+          "gene": "WIPI1",
+          "pred_log2fc": 1.2197
+        },
+        {
+          "gene": "CTH",
+          "pred_log2fc": 1.1179
+        },
+        {
+          "gene": "GPCPD1",
+          "pred_log2fc": 1.0557
+        },
+        {
+          "gene": "PCK2",
+          "pred_log2fc": 0.9337
+        },
+        {
+          "gene": "SPIRE1",
+          "pred_log2fc": 0.9268
+        },
+        {
+          "gene": "ARHGEF2",
+          "pred_log2fc": 0.9264
+        }
+      ],
+      "top_repressed_vsmc_rna": [
+        {
+          "gene": "NES",
+          "pred_log2fc": -1.5631
+        },
+        {
+          "gene": "PCNA",
+          "pred_log2fc": -1.3437
+        },
+        {
+          "gene": "ATP1A1",
+          "pred_log2fc": -1.3337
+        },
+        {
+          "gene": "MCM3",
+          "pred_log2fc": -1.2905
+        },
+        {
+          "gene": "ACOX2",
+          "pred_log2fc": -1.2156
+        },
+        {
+          "gene": "COL3A1",
+          "pred_log2fc": -1.214
+        },
+        {
+          "gene": "ACAT2",
+          "pred_log2fc": -1.1899
+        },
+        {
+          "gene": "IGFBP5",
+          "pred_log2fc": -1.1681
+        }
+      ]
+    }
+  },
+  "bootstrap_all2807_combined_best_vs_genrna_alone": {
+    "delta_r_mean": 0.47963,
+    "delta_r_ci95_low": 0.42863,
+    "delta_r_ci95_high": 0.52672,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.22875,
+    "delta_rho_ci95_low": 0.18056,
+    "delta_rho_ci95_high": 0.27496,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_core921_combined_best_vs_genrna_alone": {
+    "delta_r_mean": 0.52195,
+    "delta_r_ci95_low": 0.45166,
+    "delta_r_ci95_high": 0.59176,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.4145,
+    "delta_rho_ci95_low": 0.34133,
+    "delta_rho_ci95_high": 0.48687,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_all2807_combined_scgpt_vs_scgpt_alone": {
+    "delta_r_mean": 0.47988,
+    "delta_r_ci95_low": 0.42975,
+    "delta_r_ci95_high": 0.52621,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.24297,
+    "delta_rho_ci95_low": 0.19762,
+    "delta_rho_ci95_high": 0.28944,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_all2807_combined_best_vs_phase3_opt2_tcm": {
+    "delta_r_mean": 0.0042,
+    "delta_r_ci95_low": 0.00293,
+    "delta_r_ci95_high": 0.00553,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.00126,
+    "delta_rho_ci95_low": -0.00077,
+    "delta_rho_ci95_high": 0.00344,
+    "delta_rho_p_one_sided": 0.1135
+  },
+  "bootstrap_core921_combined_best_vs_phase3_opt2_tcm": {
+    "delta_r_mean": 0.00101,
+    "delta_r_ci95_low": 0.00014,
+    "delta_r_ci95_high": 0.0019,
+    "delta_r_p_one_sided": 0.008,
+    "delta_rho_mean": 0.00163,
+    "delta_rho_ci95_low": -0.00025,
+    "delta_rho_ci95_high": 0.00354,
+    "delta_rho_p_one_sided": 0.0435
+  },
+  "bootstrap_nonmito_regulon_combined_best_vs_phase3_opt2_tcm": {
+    "delta_r_mean": 0.00082,
+    "delta_r_ci95_low": -0.00572,
+    "delta_r_ci95_high": 0.0071,
+    "delta_r_p_one_sided": 0.399,
+    "delta_rho_mean": -0.00181,
+    "delta_rho_ci95_low": -0.00752,
+    "delta_rho_ci95_high": 0.00366,
+    "delta_rho_p_one_sided": 0.7345
+  },
+  "bootstrap_all2807_combined_best_vs_lineardiff_plus_genrna": {
+    "delta_r_mean": 0.01711,
+    "delta_r_ci95_low": 0.00516,
+    "delta_r_ci95_high": 0.02843,
+    "delta_r_p_one_sided": 0.0045,
+    "delta_rho_mean": 0.02561,
+    "delta_rho_ci95_low": 0.01305,
+    "delta_rho_ci95_high": 0.0386,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "bootstrap_all2807_combined_best_vs_opt_katz": {
+    "delta_r_mean": 0.0518,
+    "delta_r_ci95_low": 0.03558,
+    "delta_r_ci95_high": 0.06768,
+    "delta_r_p_one_sided": 0.0,
+    "delta_rho_mean": 0.04696,
+    "delta_rho_ci95_low": 0.02889,
+    "delta_rho_ci95_high": 0.0649,
+    "delta_rho_p_one_sided": 0.0
+  },
+  "elapsed_sec": 454.02
+}

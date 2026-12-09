@@ -1,0 +1,5 @@
+outs:
+- md5: 7f6b5c6e5e737d7b7204db222d4c2c57
+  size: 63856508
+  hash: md5
+  path: winner_model_audio_paper.mp3
